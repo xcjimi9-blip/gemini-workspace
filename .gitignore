@@ -1,0 +1,35 @@
+# 独立管理的 Git 仓库
+/CET4阅读器/
+/_agy-config/
+
+# Python 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node 依赖
+node_modules/
+
+# Office / 系统临时文件
+~$*
+*.tmp
+*.temp
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Obsidian 窗口状态缓存（避免双端冲突）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# 敏感环境变量文件
+.env
+.env.*
+# Cloudflare Wrangler 本地缓存
+.wrangler/
+
+# Obsidian Copilot 本地配置（防止未来误提交 API Key）
+.obsidian/plugins/copilot/data.json

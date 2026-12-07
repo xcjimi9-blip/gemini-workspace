@@ -1,0 +1,65 @@
+{
+  "collapse-filter": false,
+  "search": "-path:/^(欢迎|创建链接)\\.md$/",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:\"学业/\"",
+      "color": {
+        "a": 1,
+        "rgb": 6467060
+      }
+    },
+    {
+      "query": "path:\"运动/\"",
+      "color": {
+        "a": 1,
+        "rgb": 5752226
+      }
+    },
+    {
+      "query": "path:\"兴趣/\"",
+      "color": {
+        "a": 1,
+        "rgb": 16038753
+      }
+    },
+    {
+      "query": "path:\"偏好/\"",
+      "color": {
+        "a": 1,
+        "rgb": 12230393
+      }
+    },
+    {
+      "query": "path:\"个人与关系/\"",
+      "color": {
+        "a": 1,
+        "rgb": 15628932
+      }
+    },
+    {
+      "query": "path:\"财务与副业/\"",
+      "color": {
+        "a": 1,
+        "rgb": 12177266
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.7132754626224402,
+  "close": true
+}

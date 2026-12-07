@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕骑自行车 · 100233683.xyz</title>
+  <style>
+    :root {
+      --speed: 1;
+      --sky-top: #7dd3fc;
+      --sky-mid: #bae6fd;
+      --sky-bot: #fef3c7;
+      --ink: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: min(920px, 100%);
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 26px 14px;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 290px;
+      background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 42%, #fde68a 76%, #fca5a5 100%);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 对话气泡 */
+    .bubble {
+      position: absolute;
+      top: 14%;
+      left: 58%;
+      transform: translate(-50%, 8px) scale(0.92);
+      background: #ffffff;
+      color: #0f172a;
+      padding: 10px 16px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 24px;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .bubble.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* 底部控制栏 */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 26px 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+      background: rgba(15, 23, 42, 0.07);
+      color: #1e293b;
+    }
+
+    button:hover {
+      background: rgba(15, 23, 42, 0.13);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .bell-btn {
+      background: #f97316;
+      color: #ffffff;
+    }
+
+    .bell-btn:hover {
+      background: #ea580c;
+    }
+
+    .tip {
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+
+    /* SVG 动画 */
+    .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin calc(1.3s / var(--speed)) linear infinite;
+    }
+
+    .pedal-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin calc(1.3s / var(--speed)) linear infinite;
+    }
+
+    .bike-bob {
+      animation: bob calc(0.65s / var(--speed)) ease-in-out infinite;
+    }
+
+    .wing-flap {
+      transform-box: fill-box;
+      transform-origin: 20% 35%;
+      animation: flap calc(0.65s / var(--speed)) ease-in-out infinite;
+    }
+
+    .scarf-wave {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: scarf calc(0.55s / var(--speed)) ease-in-out infinite;
+    }
+
+    .cloud-slow {
+      animation: drift calc(24s / var(--speed)) linear infinite;
+    }
+
+    .cloud-fast {
+      animation: drift calc(16s / var(--speed)) linear infinite;
+    }
+
+    .road-dashes {
+      animation: roadMove calc(0.7s / var(--speed)) linear infinite;
+    }
+
+    .sea-wave {
+      animation: waveMove calc(4s / var(--speed)) ease-in-out infinite alternate;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    @keyframes flap {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-6deg); }
+    }
+
+    @keyframes scarf {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50%      { transform: rotate(7deg) scaleX(1.06); }
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(-960px); }
+    }
+
+    @keyframes roadMove {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: 96; }
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(-12px); }
+      to   { transform: translateX(12px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="title-group">
+        <h1>鹈鹕骑自行车 🚲</h1>
+        <p>经典基准测试已部署上线，点击画面或按车铃试试</p>
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        <span id="domainLabel">100233683.xyz</span>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" title="点击鹈鹕按车铃">
+      <div class="bubble" id="bubble">100233683.xyz 上线成功！</div>
+
+      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只戴红围巾的鹈鹕在海边公路上骑自行车">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+            <stop offset="55%" stop-color="#fde047" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+          <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#ea580c" />
+          </linearGradient>
+          <linearGradient id="pouchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fdba74" />
+            <stop offset="100%" stop-color="#f97316" />
+          </linearGradient>
+        </defs>
+
+        <!-- 太阳 -->
+        <circle cx="660" cy="92" r="78" fill="url(#sunGlow)" />
+        <circle cx="660" cy="92" r="36" fill="#fef08a" />
+
+        <!-- 远景云朵（循环平铺） -->
+        <g class="cloud-slow" opacity="0.88">
+          <g fill="#ffffff">
+            <ellipse cx="140" cy="84" rx="46" ry="18" />
+            <ellipse cx="172" cy="76" rx="34" ry="20" />
+            <ellipse cx="204" cy="86" rx="32" ry="15" />
+
+            <ellipse cx="480" cy="64" rx="52" ry="18" />
+            <ellipse cx="516" cy="56" rx="36" ry="21" />
+            <ellipse cx="552" cy="66" rx="34" ry="15" />
+
+            <ellipse cx="1100" cy="84" rx="46" ry="18" />
+            <ellipse cx="1132" cy="76" rx="34" ry="20" />
+            <ellipse cx="1164" cy="86" rx="32" ry="15" />
+
+            <ellipse cx="1440" cy="64" rx="52" ry="18" />
+            <ellipse cx="1476" cy="56" rx="36" ry="21" />
+            <ellipse cx="1512" cy="66" rx="34" ry="15" />
+          </g>
+        </g>
+
+        <g class="cloud-fast" opacity="0.72">
+          <g fill="#ffffff">
+            <ellipse cx="320" cy="128" rx="34" ry="12" />
+            <ellipse cx="348" cy="122" rx="24" ry="14" />
+            <ellipse cx="1280" cy="128" rx="34" ry="12" />
+            <ellipse cx="1308" cy="122" rx="24" ry="14" />
+          </g>
+        </g>
+
+        <!-- 远山 / 海岛剪影 -->
+        <path d="M 0 280 Q 110 215 230 272 T 480 268 T 800 264 L 800 315 L 0 315 Z" fill="#94a3b8" opacity="0.45" />
+
+        <!-- 大海 -->
+        <rect x="0" y="280" width="800" height="65" fill="url(#seaGrad)" />
+        <g class="sea-wave" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+          <line x1="40" y1="298" x2="115" y2="298" />
+          <line x1="210" y1="312" x2="290" y2="312" />
+          <line x1="430" y1="296" x2="520" y2="296" />
+          <line x1="610" y1="316" x2="720" y2="316" />
+        </g>
+
+        <!-- 堤坝护栏与海滨公路 -->
+        <rect x="0" y="336" width="800" height="12" fill="#e2e8f0" />
+        <rect x="0" y="348" width="800" height="102" fill="#334155" />
+        <line
+          class="road-dashes"
+          x1="0" y1="402" x2="800" y2="402"
+          stroke="#f8fafc"
+          stroke-width="6"
+          stroke-dasharray="48 48"
+          stroke-linecap="round"
+        />
+
+        <!-- 地面阴影 -->
+        <ellipse cx="400" cy="390" rx="135" ry="13" fill="rgba(15, 23, 42, 0.35)" />
+
+        <!-- 自行车 + 鹈鹕主体 -->
+        <g class="bike-bob">
+          <!-- 后轮 -->
+          <g class="wheel-spin">
+            <circle cx="305" cy="332" r="54" fill="none" stroke="#0f172a" stroke-width="11" />
+            <circle cx="305" cy="332" r="46" fill="none" stroke="#e2e8f0" stroke-width="3" />
+            <g stroke="#cbd5e1" stroke-width="2">
+              <line x1="305" y1="284" x2="305" y2="380" />
+              <line x1="257" y1="332" x2="353" y2="332" />
+              <line x1="271" y1="298" x2="339" y2="366" />
+              <line x1="339" y1="298" x2="271" y2="366" />
+            </g>
+            <circle cx="305" cy="332" r="8" fill="#475569" />
+          </g>
+
+          <!-- 前轮 -->
+          <g class="wheel-spin">
+            <circle cx="498" cy="332" r="54" fill="none" stroke="#0f172a" stroke-width="11" />
+            <circle cx="498" cy="332" r="46" fill="none" stroke="#e2e8f0" stroke-width="3" />
+            <g stroke="#cbd5e1" stroke-width="2">
+              <line x1="498" y1="284" x2="498" y2="380" />
+              <line x1="450" y1="332" x2="546" y2="332" />
+              <line x1="464" y1="298" x2="532" y2="366" />
+              <line x1="532" y1="298" x2="464" y2="366" />
+            </g>
+            <circle cx="498" cy="332" r="8" fill="#475569" />
+          </g>
+
+          <!-- 链条示意 -->
+          <line x1="305" y1="324" x2="394" y2="316" stroke="#1e293b" stroke-width="3" />
+          <line x1="305" y1="340" x2="394" y2="348" stroke="#1e293b" stroke-width="3" />
+
+          <!-- 车架 -->
+          <g fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 后三角 -->
+            <line x1="305" y1="332" x2="394" y2="332" />
+            <line x1="305" y1="332" x2="368" y2="246" />
+            <!-- 立管与主梁 -->
+            <line x1="394" y1="332" x2="360" y2="226" />
+            <line x1="368" y1="246" x2="466" y2="236" />
+            <line x1="394" y1="332" x2="466" y2="236" />
+            <!-- 前叉 -->
+            <line x1="498" y1="332" x2="460" y2="206" />
+          </g>
+
+          <!-- 车座 -->
+          <path d="M 338 224 Q 362 218 384 226 Q 368 236 340 232 Z" fill="#1e293b" />
+
+          <!-- 车把 & 车铃 -->
+          <path d="M 460 206 L 454 196 Q 472 188 492 198" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round" />
+          <circle cx="478" cy="189" r="6" fill="#facc15" stroke="#1e293b" stroke-width="2" />
+
+          <!-- 鹈鹕远侧腿（背景腿） -->
+          <path d="M 372 248 L 385 292 L 404 316" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- 牙盘与旋转脚踏 -->
+          <g class="pedal-spin">
+            <circle cx="394" cy="332" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="4" />
+            <line x1="394" y1="308" x2="394" y2="356" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+            <rect x="384" y="302" width="20" height="7" rx="3" fill="#0f172a" />
+            <rect x="384" y="355" width="20" height="7" rx="3" fill="#0f172a" />
+          </g>
+
+          <!-- 鹈鹕本体 -->
+          <g>
+            <!-- 飘扬的小红围巾 -->
+            <g class="scarf-wave">
+              <path d="M 398 164 Q 355 154 328 174 Q 354 182 396 176 Z" fill="#ef4444" />
+              <path d="M 396 171 Q 364 182 342 196 Q 368 195 398 181 Z" fill="#dc2626" />
+            </g>
+
+            <!-- 尾巴 -->
+            <path d="M 326 226 L 290 212 L 302 232 L 288 242 L 328 246 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- 身体 -->
+            <ellipse cx="372" cy="222" rx="54" ry="38" transform="rotate(-12 372 222)" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+
+            <!-- 脖子与头部 -->
+            <path d="M 402 204 C 424 182, 424 146, 412 126 C 402 110, 428 102, 444 114 C 456 124, 450 154, 434 196 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+            <circle cx="428" cy="126" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+
+            <!-- 头顶呆毛 -->
+            <path d="M 416 105 Q 408 92 422 98 Q 422 88 432 102" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+
+            <!-- 围巾领圈 -->
+            <path d="M 406 160 Q 425 168 442 158 Q 444 170 426 176 Q 408 174 404 166 Z" fill="#ef4444" />
+
+            <!-- 标志性大喉囊与长喙 -->
+            <path d="M 448 128 L 544 138 Q 534 184 476 178 Q 448 172 444 142 Z" fill="url(#pouchGrad)" stroke="#c2410c" stroke-width="2.5" />
+            <path d="M 445 118 L 552 132 Q 558 136 546 142 L 446 131 Z" fill="url(#beakGrad)" stroke="#c2410c" stroke-width="2.5" />
+
+            <!-- 眼睛（炯炯有神） -->
+            <circle cx="436" cy="122" r="5.5" fill="#0f172a" />
+            <circle cx="438" cy="120" r="2" fill="#ffffff" />
+            <!-- 腮红 -->
+            <ellipse cx="428" cy="133" rx="6" ry="3.5" fill="#fda4af" opacity="0.65" />
+
+            <!-- 前侧腿 + 蹼足 -->
+            <path d="M 366 250 L 386 296 L 394 334" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 384 334 L 410 338 L 398 346 L 382 341 Z" fill="#ea580c" />
+
+            <!-- 扶着车把的翅膀 -->
+            <g class="wing-flap">
+              <path d="M 358 214 C 386 196, 434 192, 476 196 C 454 222, 408 238, 360 236 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" />
+              <path d="M 378 218 Q 416 212 454 205" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <footer class="controls">
+      <div class="btn-group">
+        <button type="button" data-speed="0.55">🐢 悠闲兜风</button>
+        <button type="button" data-speed="1" class="active">🚲 正常骑行</button>
+        <button type="button" data-speed="2.1">⚡ 全力冲刺</button>
+        <button type="button" class="bell-btn" id="bellBtn">🔔 按车铃</button>
+      </div>
+      <span class="tip">纯单文件 HTML · 零外部依赖</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const bubble = document.getElementById("bubble");
+      const stage = document.getElementById("stage");
+      const bellBtn = document.getElementById("bellBtn");
+      const domainLabel = document.getElementById("domainLabel");
+      const speedButtons = document.querySelectorAll("button[data-speed]");
+
+      // 自动显示当前访问域名（本地打开时展示默认域名）
+      const host = window.location.hostname;
+      if (host && host !== "localhost" && host !== "127.0.0.1") {
+        domainLabel.textContent = host;
+      }
+
+      const lines = [
+        `${domainLabel.textContent} 上线成功！`,
+        "叮铃铃！海风正好～",
+        "谁说鹈鹕不会骑自行车？",
+        "喉囊里装了三条小鱼干！",
+        "Cloudflare DNS 丝滑起飞！"
+      ];
+      let lineIndex = 0;
+      let bubbleTimer = null;
+
+      // Web Audio 合成清脆自行车铃声（无需外部音频）
+      let audioCtx = null;
+      function playBell() {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          [0, 0.14].forEach((delay) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(1680, audioCtx.currentTime + delay);
+            osc.frequency.exponentialRampToValueAtTime(1520, audioCtx.currentTime + delay + 0.18);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + delay + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + 0.25);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + 0.26);
+          });
+        } catch (_) {}
+      }
+
+      function showBubble(text) {
+        bubble.textContent = text;
+        bubble.classList.add("show");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2600);
+      }
+
+      function ring() {
+        playBell();
+        showBubble(lines[lineIndex % lines.length]);
+        lineIndex += 1;
+      }
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          speedButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const speed = btn.getAttribute("data-speed");
+          root.style.setProperty("--speed", speed);
+        });
+      });
+
+      bellBtn.addEventListener("click", ring);
+      stage.addEventListener("click", ring);
+
+      // 进页面 0.6 秒后自动弹一次欢迎气泡
+      setTimeout(() => showBubble(lines[0]), 600);
+    })();
+  </script>
+</body>
+</html>
