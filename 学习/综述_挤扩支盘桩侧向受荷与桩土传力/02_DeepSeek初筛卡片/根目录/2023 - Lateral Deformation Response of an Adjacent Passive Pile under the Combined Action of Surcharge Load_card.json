@@ -1,0 +1,46 @@
+{
+  "basic_info": {
+    "authors": "Tingting Li, Min Yang, Xiaocen Chen",
+    "year": "2023",
+    "title": "Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Loading and Foundation Excavation",
+    "journal": "Sustainability",
+    "study_type": "数值模拟+解析方法（两阶段法）",
+    "suggested_sections": [
+      "2",
+      "3",
+      "4"
+    ],
+    "relevance_note": "该文献提出堆载与基坑开挖共同作用下被动桩侧向变形的两阶段简化分析方法，并通过现场试验与三维数值模拟验证，涉及侧向加载路径下桩身位移与内力计算，但未涉及挤扩支盘桩的承力盘效应，对综述中侧向受荷传力机制与验证边界有参考价值。"
+  },
+  "table1_conditions": {
+    "loading_path": "共同作用（堆载引起的被动侧向加载与基坑开挖引起的附加侧向应力共同作用）[P.1]",
+    "loading_sequence_and_direction": "未提及具体加载顺序与方向关系；文中将堆载与开挖的效应叠加计算 [P.2]",
+    "pile_type_and_geometry": "等截面直桩（单桩），桩径600 mm，桩长12.5 m，抗弯刚度2.2×10^5 kN·m^2；无承力盘 [P.8]",
+    "soil_conditions": "上层软黏土厚6.5 m，下层砂土厚6 m；软黏土参数：杨氏模量150cu（cu为不排水抗剪强度），泊松比0.4，重度16.5 kN/m^3，黏聚力1 kPa，内摩擦角23°；砂土：杨氏模量6z（z为深度），泊松比0.3，重度20 kN/m^3，黏聚力1 kPa，内摩擦角43° [P.9, 表1]",
+    "pile_head_boundary_and_axial_load": "桩顶自由（free-head），未提及桩顶水平荷载或弯矩；未提及既有竖向荷载 [P.8]",
+    "control_group": "未提及与等截面直桩的对照；验证部分与已发表试验和数值模拟结果进行对比 [P.7-9]",
+    "output_metrics_and_reaction_definition": "主要输出指标为桩身侧向位移剖面；未明确给出土压力或土反力的具体定义与数值 [P.8-9, 图3-5]",
+    "key_figures_and_tables": "图3（P.8）、图4（P.9）、图5（P.9）、表1（P.9）、图6（P.10）、图7（P.11）"
+  },
+  "table2_numerical_validation": {
+    "has_numerical_model": true,
+    "method_and_software": "采用两阶段法：第一阶段用局部塑性变形理论和Boussinesq解计算堆载引起的被动侧向荷载，用Mindlin解计算开挖引起的附加侧向应力；第二阶段采用Pasternak地基模型和有限差分法求解桩身变形。数值验证采用PLAXIS 3D三维有限元模拟 [P.2, P.8]",
+    "soil_constitutive": "土体采用Mohr-Coulomb模型；软黏土参数见表1，砂土参数见表1 [P.8-9, 表1]",
+    "interface_settings": "未提及桩土界面接触类型或摩擦系数设置",
+    "free_field_movement_source": "数值模型中自由场侧移由直接施加堆载和开挖共同诱发 [P.8]",
+    "calibration_data": "采用Yan et al. (1983)的现场试验（堆载工况）和Ong et al. (2006)的离心模型试验（开挖工况）进行验证，对比桩身侧向位移 [P.7-8]",
+    "independent_validation": "采用三维数值模拟（PLAXIS 3D）对堆载与开挖共同作用工况进行验证，对比桩身侧向位移剖面 [P.8-9, 图5]",
+    "scope_and_limitations": "假设土体为均质各向同性半空间，忽略基坑开挖顺序和降雨影响，忽略侧壁②的侧向卸荷，忽略桩的存在对土体位移的影响；适用于初步设计阶段快速评估 [P.4, P.9]"
+  },
+  "key_findings": [
+    "堆载长度从5 m增至15 m，桩身最大水平位移增加33.9%；堆载宽度从1 m增至10 m，最大水平位移增加72.3%；堆载强度从5 kPa增至20 kPa，最大水平位移增加285.3%（从19 mm增至73.2 mm），表明堆载强度对桩侧向位移影响最显著 [P.10, 图6]",
+    "开挖长度从10 m增至20 m，桩身最大水平位移增加78.6%；开挖宽度从1 m增至10 m，最大水平位移增加43.9%；开挖深度从1.2 m增至5 m，最大水平位移增加143.9%，表明开挖深度影响最显著 [P.10-11, 图7]",
+    "提出的两阶段简化方法计算结果与已发表现场试验、离心模型试验及三维数值模拟结果总体吻合，可用于初步设计阶段快速评估堆载与开挖共同作用下被动桩的侧向变形 [P.9, 图3-5]"
+  ],
+  "manual_check_items": [
+    "建议核对图3中本文方法与其他学者（Shao等、Luan等、Li等、Deng等）计算结果的对比细节及误差范围 [P.8]",
+    "建议核对图5中解析方法与PLAXIS 3D数值模拟的位移剖面差异及作者对差异原因的解释 [P.9]",
+    "建议核对公式(13)-(23)中Pasternak模型参数G和k的取值依据及有限差分格式的边界条件处理 [P.6-7]",
+    "建议核对表1中软黏土和砂土参数的具体取值及来源（cu和z的定义） [P.9]"
+  ]
+}

@@ -1,0 +1,1395 @@
+{
+  "generated_at": "2026-12-06 19:38:35",
+  "project_title": "挤扩支盘桩侧向受荷与桩土传力研究进展 — AI 综述工作流看板",
+  "workspace_root": "D:/Gemini 项目/学习/综述_挤扩支盘桩侧向受荷与桩土传力",
+  "counts": {
+    "total_papers": 22,
+    "has_pdf": 18,
+    "missing_pdf": 4,
+    "extracted_ok": 16,
+    "suspected_scanned": 2,
+    "cards_done": 17,
+    "has_numerical_model": 12,
+    "has_control_group": 7,
+    "skipped_translations": 11
+  },
+  "agents": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "role": "总控调度 · 数据聚合 · 原文核对",
+      "theme": "antigravity",
+      "state": "active",
+      "state_label": "进行中",
+      "done_tasks": 4,
+      "total_tasks": 5,
+      "progress_pct": 80,
+      "current_focus": "对照原文逐条核验表 1 / 表 2 关键数值与引用",
+      "tasks": [
+        {
+          "title": "初始化工作区与零依赖 DeepSeek 客户端",
+          "status": "done",
+          "detail": "建立 02–05 标准目录并实测 DeepSeek API 连通性",
+          "artifact": "scripts/deepseek_client.py",
+          "time": "2026-12-06 11:36"
+        },
+        {
+          "title": "核对写作框架与 22 篇文献索引缺口",
+          "status": "done",
+          "detail": "识别 4 篇缺 PDF、2 篇扫描件及王胜 2022 对应关系",
+          "artifact": "../综述所需文献/文献索引.md",
+          "time": "2026-12-06 11:33"
+        },
+        {
+          "title": "编写 Codex 提示词并验收 PDF 提取与看板",
+          "status": "done",
+          "detail": "归档 4 份交接提示词，抽检宋粤牛/Wang 表格并验收离线看板",
+          "artifact": "04_Codex交接区/prompts/",
+          "time": "2026-12-06 18:02"
+        },
+        {
+          "title": "构建全流程状态聚合与 Cloudflare 自动发布",
+          "status": "done",
+          "detail": "实现 workflow_state.json 自动聚合与一键推送 100233683.xyz",
+          "artifact": "scripts/publish_dashboard.py",
+          "time": "2026-12-06 19:37"
+        },
+        {
+          "title": "对照原文逐条核验表 1 / 表 2 关键数值与引用",
+          "status": "in_progress",
+          "detail": "宋粤牛 2026 已按原文结论定稿；4 篇缺 PDF 已按决策掠过；待随精读核验其余卡片",
+          "artifact": "05_成稿与核对/",
+          "time": "2026-12-06 19:01"
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "role": "工程脚本 · 数据制表 · 独立审稿",
+      "theme": "codex",
+      "state": "standby",
+      "state_label": "待命 / 随时触发",
+      "done_tasks": 2,
+      "total_tasks": 4,
+      "progress_pct": 50,
+      "current_focus": "按框架 0–5 节生成正式表 1 / 表 2（MD + Excel）与统计图",
+      "tasks": [
+        {
+          "title": "开发 extract_pdfs.py 并完成全库 18 篇原文提取",
+          "status": "done",
+          "detail": "提取 227 页正文与 60 张表格，检出 2 篇疑似扫描件，0 异常",
+          "artifact": "04_Codex交接区/outputs/01_extract_pdfs_report.md",
+          "time": "2026-12-06 17:19"
+        },
+        {
+          "title": "开发 render_dashboard.py 离线单文件看板底座",
+          "status": "done",
+          "detail": "零外部依赖、CSP 校验、支持筛选与详情抽屉并通过离线验收",
+          "artifact": "04_Codex交接区/outputs/02_dashboard_report.md",
+          "time": "2026-12-06 18:02"
+        },
+        {
+          "title": "按框架 0–5 节生成正式表 1 / 表 2（MD + Excel）与统计图",
+          "status": "pending",
+          "detail": "待精读核对后下发提示词生成出版级表格与对比图脚本",
+          "artifact": "03_矩阵与大纲/",
+          "time": ""
+        },
+        {
+          "title": "作为独立审稿人对综述大纲与草稿交叉挑刺",
+          "status": "pending",
+          "detail": "检查论证跳跃、口径一致性与模型验证边界遗漏",
+          "artifact": "05_成稿与核对/",
+          "time": ""
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek API",
+      "role": "批量结构化抽取 · 初筛汇总",
+      "theme": "deepseek",
+      "state": "done",
+      "state_label": "本阶段完成",
+      "done_tasks": 4,
+      "total_tasks": 4,
+      "progress_pct": 100,
+      "current_focus": "当前轮次任务已全部交付",
+      "tasks": [
+        {
+          "title": "DeepSeek API 连通性与零依赖通道验证",
+          "status": "done",
+          "detail": "通过标准库直连 api.deepseek.com（deepseek-chat）",
+          "artifact": "scripts/deepseek_client.py",
+          "time": "2026-12-06 11:36"
+        },
+        {
+          "title": "批量抽取 17 篇结构化初筛卡片（含 Poulos 1995 译本）",
+          "status": "done",
+          "detail": "按表 1/表 2 口径抽取工况、几何参数、反力定义与物理页码",
+          "artifact": "02_DeepSeek初筛卡片/cards_index.json",
+          "time": "2026-12-06 19:01"
+        },
+        {
+          "title": "生成表 1（工况）与表 2（模型验证）汇总初稿",
+          "status": "done",
+          "detail": "汇总 17 篇文献，覆盖 12 篇含数值模型研究",
+          "artifact": "02_DeepSeek初筛卡片/00_表1与表2汇总初稿.md",
+          "time": "2026-12-06 19:01"
+        },
+        {
+          "title": "扫描件译本补抽与缺 PDF 处理",
+          "status": "done",
+          "detail": "Poulos 1995 译本已补抽；4 篇缺 PDF 已掠过；仅 1997 译本无文本层（按需 OCR 或人工摘录）",
+          "artifact": "02_DeepSeek初筛卡片/cards_index.json",
+          "time": "2026-12-06 19:01"
+        }
+      ]
+    },
+    {
+      "id": "lala",
+      "name": "lala",
+      "role": "框架设计 · 核心精读 · 学术定稿",
+      "theme": "lala",
+      "state": "standby",
+      "state_label": "待命 / 随时触发",
+      "done_tasks": 4,
+      "total_tasks": 5,
+      "progress_pct": 80,
+      "current_focus": "定稿文献矩阵并主笔各节成稿",
+      "tasks": [
+        {
+          "title": "确定《挤扩支盘桩侧向受荷》综述框架（第 0–5 节）",
+          "status": "done",
+          "detail": "明确核心问题、三类加载路径、2 图 2 表与证据边界",
+          "artifact": "../综述写作框架.md",
+          "time": "2026-12-06 11:32"
+        },
+        {
+          "title": "整理 Zotero 文献库并同步至工作区",
+          "status": "done",
+          "detail": "去重 22 篇，已有 18 篇本地 PDF 与译本",
+          "artifact": "../综述所需文献/文献索引.md",
+          "time": "2026-12-06 11:33"
+        },
+        {
+          "title": "配置 Cloudflare Zero Trust 私有域名与 Pages 托管",
+          "status": "done",
+          "detail": "绑定 100233683.xyz + 邮箱验证码门禁 + wrangler 授权",
+          "artifact": "https://100233683.xyz",
+          "time": "2026-12-06 19:37"
+        },
+        {
+          "title": "精读核心文献并定稿表 1 / 表 2 纳入清单",
+          "status": "done",
+          "detail": "已确认宋粤牛 2026 以原文结论为准、4 篇缺 PDF 掠过；待确认表 1/表 2 最终纳入清单",
+          "artifact": "02_DeepSeek初筛卡片/00_表1与表2汇总初稿.md",
+          "time": ""
+        },
+        {
+          "title": "定稿文献矩阵并主笔各节成稿",
+          "status": "pending",
+          "detail": "基于库内 18 篇本地文献定稿矩阵并进入第 0–5 节写作",
+          "artifact": "05_成稿与核对/",
+          "time": ""
+        }
+      ]
+    }
+  ],
+  "handoff_timeline": [
+    {
+      "seq": 1,
+      "from": "lala",
+      "to": "Antigravity",
+      "title": "框架与文献库入库核对",
+      "artifact": "综述写作框架.md + 文献索引.md",
+      "status": "done",
+      "time": "2026-12-06 11:33",
+      "summary": "移交 22 篇去重文献与第 0–5 节框架，核对出 4 篇缺 PDF。"
+    },
+    {
+      "seq": 2,
+      "from": "Antigravity",
+      "to": "Codex",
+      "title": "下发 PDF 批量提取任务",
+      "artifact": "prompts/01_pdf_to_md_and_tables.md",
+      "status": "done",
+      "time": "2026-12-06 11:41",
+      "summary": "约定页码标记、表格分离与扫描件检测契约。"
+    },
+    {
+      "seq": 3,
+      "from": "Codex",
+      "to": "Antigravity",
+      "title": "交付 18 篇原文 Markdown 与 60 张表格",
+      "artifact": "outputs/01_extract_pdfs_report.md",
+      "status": "done",
+      "time": "2026-12-06 17:19",
+      "summary": "产出 16 篇可用正文与 2 篇扫描件预警，验收 0 异常。"
+    },
+    {
+      "seq": 4,
+      "from": "Antigravity",
+      "to": "DeepSeek API",
+      "title": "并发抽取 16 篇结构化初筛卡片",
+      "artifact": "02_DeepSeek初筛卡片/00_表1与表2汇总初稿.md",
+      "status": "done",
+      "time": "2026-12-06 19:01",
+      "summary": "按表 1/表 2 口径全部落盘，并标出宋粤牛 2026 待人工核对项。"
+    },
+    {
+      "seq": 5,
+      "from": "Antigravity + Codex",
+      "to": "lala",
+      "title": "上线私有可视化看板并打通自动推送",
+      "artifact": "https://100233683.xyz",
+      "status": "done",
+      "time": "2026-12-06 19:37",
+      "summary": "状态聚合 + 单文件离线看板 + Cloudflare Zero Trust 私有托管。"
+    },
+    {
+      "seq": 6,
+      "from": "lala",
+      "to": "Antigravity + Codex",
+      "title": "精读核对核心卡片与定稿表 1 / 表 2",
+      "artifact": "03_矩阵与大纲/",
+      "status": "in_progress",
+      "time": "",
+      "summary": "核对关键参数、补齐扫描件/缺 PDF，由 Codex 生成正式出版级表格与统计图。"
+    },
+    {
+      "seq": 7,
+      "from": "lala + Codex",
+      "to": "Antigravity",
+      "title": "分节成稿、交叉审稿与原文逐条核验",
+      "artifact": "05_成稿与核对/",
+      "status": "pending",
+      "time": "",
+      "summary": "Codex 独立审稿挑刺，Antigravity 对照原文页码复核每条数据与引用。"
+    }
+  ],
+  "workflow_steps": [
+    {
+      "id": "step_1",
+      "order": 1,
+      "title": "文献入库与框架对齐",
+      "owner": "lala + Antigravity",
+      "status": "done",
+      "summary": "已归档 18/22 篇 PDF，缺 4 篇；写作框架（第 0–5 节）已就绪。",
+      "artifacts": [
+        "../综述写作框架.md",
+        "../综述所需文献/文献索引.md"
+      ]
+    },
+    {
+      "id": "step_2",
+      "order": 2,
+      "title": "PDF 批量提取文本与表格",
+      "owner": "Codex（脚本）+ Antigravity（验收）",
+      "status": "done",
+      "summary": "可用正文 16 篇，疑似扫描件 2 篇，跳过译本 11 份。",
+      "artifacts": [
+        "scripts/extract_pdfs.py",
+        "04_Codex交接区/outputs/01_extract_pdfs_report.md",
+        "04_Codex交接区/outputs/extracted_pdfs/manifest.json"
+      ]
+    },
+    {
+      "id": "step_3",
+      "order": 3,
+      "title": "DeepSeek 批量结构化初筛卡片",
+      "owner": "Antigravity + DeepSeek API",
+      "status": "done",
+      "summary": "已完成 17/16 篇非扫描件卡片抽取，并生成表 1 / 表 2 汇总初稿。",
+      "artifacts": [
+        "scripts/extract_cards.py",
+        "02_DeepSeek初筛卡片/00_表1与表2汇总初稿.md",
+        "02_DeepSeek初筛卡片/cards_index.json"
+      ]
+    },
+    {
+      "id": "step_4",
+      "order": 4,
+      "title": "精读核对与正式表 1 / 表 2 矩阵",
+      "owner": "lala（精读定稿）+ Antigravity + Codex（制表）",
+      "status": "in_progress",
+      "summary": "当前矩阵目录已有 2 份正式文档；待结合原文核对关键参数并按第 0–5 节定稿。",
+      "artifacts": [
+        "03_矩阵与大纲/workflow_state.json"
+      ]
+    },
+    {
+      "id": "step_5",
+      "order": 5,
+      "title": "分节成稿、Codex 交叉审稿与原文核验",
+      "owner": "lala（主笔）+ Codex（审稿/出图）+ Antigravity（逐条核对）",
+      "status": "pending",
+      "summary": "当前成稿目录已有 0 份文件，Codex 提示词归档 4 份。",
+      "artifacts": [
+        "04_Codex交接区/prompts/",
+        "05_成稿与核对/"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "P01",
+      "year": "2009",
+      "authors": "高 笑娟, 刘 丰军, 李 跃辉 等",
+      "title": "挤扩支盘桩水平承载力计算和影响因素分析",
+      "journal": "工程力学",
+      "category": "桩顶水平荷载数值分析相关",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "桩顶水平荷载数值分析相关/高笑娟 等 - 2009 - 挤扩支盘桩水平承载力计算和影响因素分析.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 8,
+        "char_count": 13450,
+        "table_count": 0,
+        "suspected_scanned": false,
+        "text_md": "桩顶水平荷载数值分析相关/高笑娟 等 - 2009 - 挤扩支盘桩水平承载力计算和影响因素分析.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "桩顶水平荷载数值分析相关/高笑娟 等 - 2009 - 挤扩支盘桩水平承载力计算和影响因素分析_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文采用分段解析解与三维有限元对比，分析支盘桩在桩顶水平荷载下桩身位移与承载力的影响因素，涉及承力盘对桩身位移的影响，但未直接给出土反力或弯矩分布，相关度中等。",
+        "loading_path": "桩顶水平荷载(主动) [P.1]",
+        "pile_type_and_geometry": "挤扩支盘桩（单盘或多盘），主桩径d=0.6m，桩长l=12m（解析算例）或12.5m（有限元），盘径D=1.2m，盘高0.8m，盘位l1=2.5m（解析）或3.0m（有限元对比），盘数1~3个，盘间距4d~8d [P.3, P.4]",
+        "control_group": "有等截面直桩对照，土层、主桩径、桩长、边界和荷载条件一致 [P.4, P.5]",
+        "output_metrics": "主要输出指标为桩顶水平位移和桩身水平位移曲线；未明确给出土压力或土反力指标 [P.3, 图4; P.4, 图6]",
+        "has_numerical_model": true,
+        "method_and_software": "三维有限元，采用ABAQUS软件，有限元与无限元耦合 [P.3]",
+        "key_findings": [
+          "承力盘位置越接近桩顶，桩顶水平位移越小，水平承载力越高；盘位于地面下1.0m、2.5m、4.0m时，桩顶位移分别为34.24mm、38.15mm、38.91mm，较直桩45.17mm分别降低31.9%、18.3%、16.0% [P.4, 图7]",
+          "承力盘个数对桩顶水平位移影响不明显，一盘、两盘、三盘支盘桩在640kN荷载下桩顶位移分别为34.24mm、34.59mm、34.11mm，较直桩45.17mm分别提高31.9%、30.5%、32.4% [P.5, 图8]",
+          "桩顶约束条件影响显著，桩顶自由时水平位移36.29mm，桩顶固定时14.60mm，相差60% [P.6, 图13]",
+          "土层分布影响显著，上层土性质好时桩顶位移35.84mm，上层土性质差时57.63mm，增加约60%；下层土性质影响不明显 [P.7, 图17]"
+        ],
+        "manual_check_items": [
+          "建议核对图6中有限元与解析法位移曲线在3m~8m区间差异的具体原因及土弹簧非线性假设 [P.4]",
+          "建议核对图7~图17中不同参数变化下的桩顶位移数值及百分比提高/降低的计算基准 [P.5-P.7]",
+          "建议核对有限元模型中接触面摩擦系数的具体取值及设置方法 [P.4]"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "year": "2008",
+      "authors": "李 跃辉, 王 永良, 高 笑娟",
+      "title": "水平荷载下挤扩支盘桩群桩变形性状有限元分析",
+      "journal": "河南理工大学学报（自然科学版）",
+      "category": "桩顶水平荷载数值分析相关",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "桩顶水平荷载数值分析相关/水平荷载下挤扩支盘桩群桩变形性状有限元分析_李跃辉.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 5,
+        "char_count": 6425,
+        "table_count": 0,
+        "suspected_scanned": false,
+        "text_md": "桩顶水平荷载数值分析相关/水平荷载下挤扩支盘桩群桩变形性状有限元分析_李跃辉.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "桩顶水平荷载数值分析相关/水平荷载下挤扩支盘桩群桩变形性状有限元分析_李跃辉_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文采用三维有限元分析水平荷载下挤扩支盘桩群桩变形，涉及承力盘位置对桩土相对位移与土中位移的影响，但未直接给出盘段土反力或弯矩分布，仅与承力盘对桩土传力影响部分相关。",
+        "loading_path": "桩顶水平荷载(主动) [P.1]",
+        "pile_type_and_geometry": "挤扩支盘桩群桩；主桩径d=0.6 m，桩长l=12 m，盘径D=1.2 m，盘高未提及，盘数1个，盘位分别位于桩顶以下1.0 m、1.5 m、2.5 m、3.0 m（不同工况），盘间距不适用（单盘），盘面形状未提及 [P.2-4]",
+        "control_group": "未设置同工况等截面直桩对照；仅在不同承力盘位置、桩间距、桩数之间进行对比 [P.2-4]",
+        "output_metrics": "主要输出指标为桩身水平位移、桩后土中水平位移、桩土相对位移；未给出土压力、单位桩长土反力或盘段接触力合力等反力指标 [P.2-5, 图2-图15]",
+        "has_numerical_model": true,
+        "method_and_software": "有限元与无限元耦合方法，采用ABAQUS软件；近场域和桩体用有限元(C3D8)离散，远场域用无限元(CIN3D8)离散 [P.2]",
+        "key_findings": [
+          "双桩群桩中前桩与后桩桩顶水平位移相差不大，最后一级荷载下前桩、后桩桩顶水平位移分别为8.75 mm和8.95 mm；前桩后侧土中水平位移（3.99 mm）远大于后桩（2.45 mm），后桩桩土脱离深度大于前桩 [P.2, 图2-图4]",
+          "承力盘位置改变未引起桩身水平位移明显改变；但桩土相对位移对盘位敏感，承力盘越靠近地面，桩土脱离程度越大（盘位1.0 m时脱离深度约9 m，盘位2.5 m时约4 m） [P.3, 图5-图7]",
+          "桩间距为4d时桩顶位移相对较大，桩间距大于6d后桩身水平位移趋于稳定；桩间距4d时桩土脱离深度约9 m，6d和8d时约4 m [P.4, 图8-图10]",
+          "桩身水平位移随桩数增加而增加；桩土脱离深度受桩数影响较大，两桩情况约9 m，4桩情况约8 m，3桩情况约4 m [P.4-5, 图13-图15]"
+        ],
+        "manual_check_items": [
+          "建议核对图2-图4中桩身水平位移、桩后土中水平位移和桩土相对位移的具体数值及曲线，确认前桩与后桩的差异描述 [P.2]",
+          "建议核对图5-图7中承力盘位置对桩土相对位移的影响，特别是脱离深度数值（9 m与4 m）的对应工况 [P.3]",
+          "建议核对图8-图10中桩间距对桩顶位移和桩土脱离深度的影响，确认4d、6d、8d对应的位移数值 [P.3-4]",
+          "建议核对图13-图15中桩数对桩身水平位移和桩土脱离深度的影响，确认2、3、4桩的位移数值及脱离深度 [P.4-5]",
+          "建议核对有限元模型接触面设置的具体参数（摩擦系数等）及土体本构参数是否在原文中给出 [P.2]"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "year": "2023",
+      "authors": "Wang Ziqi, Zhao Cunbao, Zhang Wenyue",
+      "title": "Multi-objective design and optimization of squeezed branch pile based on orthogonal test",
+      "journal": "Scientific Reports",
+      "category": "桩顶水平荷载数值分析相关",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "桩顶水平荷载数值分析相关/s41598-023-49936-y.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 33,
+        "char_count": 72907,
+        "table_count": 32,
+        "suspected_scanned": false,
+        "text_md": "桩顶水平荷载数值分析相关/s41598-023-49936-y.md",
+        "tables_md": "桩顶水平荷载数值分析相关/s41598-023-49936-y_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "桩顶水平荷载数值分析相关/s41598-023-49936-y_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文以三维有限元正交试验分析挤扩支盘桩在桩顶水平荷载下的桩顶水平位移与桩身弯矩分布，并给出盘数、盘径、盘挤扩角、盘间距的影响排序，可为承力盘对弯矩分布影响的验证边界提供参考，但未涉及土反力/土压力指标。",
+        "loading_path": "桩顶水平荷载(主动)；水平荷载以面荷载施加于桩顶平面，每级200N，共10级 [P.20]",
+        "pile_type_and_geometry": "挤扩支盘桩单桩；模型桩直径D=30mm，桩长600mm，有效桩长500mm，桩顶露出地表100mm [P.3]；盘数2~4个、盘径1.5D~2.5D、盘挤扩角35°~45°、盘间距2D~3D（正交试验因素水平见表1）[P.3, 表1]；盘高、盘位、盘面形状未提及",
+        "control_group": "未设置同工况等截面直桩对照；仅以9组不同几何参数挤扩支盘桩（DX1~DX9）互为对照，另补充最优组合DX10（受压）与DX11（抗拔）[P.7, P.14]",
+        "output_metrics": "水平工况主要输出指标为桩顶水平位移（mm）与桩身最大弯矩（N·m），弯矩沿深度分布由*section print输出截面内力（sof轴力、som弯矩）[P.19, P.20]；另给出桩身水平位移沿深度分布、桩前地表土水平位移与隆起随径向距离变化、桩周土应力场与位移场 [P.21, 图28~图32]；未输出单点土压力、单位桩长土反力或盘段接触力合力",
+        "has_numerical_model": true,
+        "method_and_software": "三维整体有限元，1/4模型（竖向受压/抗拔）经镜像得到1/2模型（水平受荷）；软件ABAQUS（文中标注Abaqus v6.3）[P.4, P.18, 图23]",
+        "key_findings": [
+          "桩顶水平位移随水平荷载增大而增大；桩身弯矩沿桩顶至桩底先增后减，约在桩深0.3m处达到最大值 [P.20, 图24, 图25]",
+          "对桩顶水平位移影响由大到小为：盘数、盘挤扩角、盘径、盘间距（极差R分别为3.699、3.524、2.651、0.578 mm）[P.21, 表13]；对桩身最大弯矩影响由大到小为：盘径、盘挤扩角、盘数、盘间距（极差R分别为7.930、6.633、5.234、0.300 N·m）[P.21, 表14]",
+          "水平承载与最大弯矩两目标同时优化得到组合为4盘、盘径1.5D、盘挤扩角35°、盘间距2D [P.21]；多目标综合判定（综合平衡法、排队评分法、主成分分析、熵权法、层次分析法）最终推荐4盘、盘径2.5D、盘挤扩角35°、盘间距3D为最优组合 [P.31, 表32]",
+          "桩身水平位移随桩深增大而减小，桩端附近出现负值；桩前地表土水平位移随径向距离增大而减小，约0.3m（10倍桩径）处基本不变；桩前地表隆起随径向距离先增后减，约0.06m（2倍桩径）处达最大 [P.21, 图28~图30]",
+          "桩周土最大应力出现在桩端左侧与桩身中部右侧；土体位移变化集中于近地表桩顶右侧，少部分在桩端左侧 [P.21, 图31, 图32]"
+        ],
+        "manual_check_items": [
+          "核对图25与表14中桩身最大弯矩的取值口径（是否为全桩深最大值）及约0.3m深度处峰值位置 [P.21, 图25, 表14]",
+          "核对*section print关键字设置与DX1的11个输出截面、各桩型10~13个输出截面的具体位置，确认弯矩输出截面覆盖盘位 [P.19, P.20]",
+          "核对水平受荷1/2模型与受压1/4模型在边界条件、加载面定义上的一致性说明 [P.18, P.20]",
+          "核对表13、表14极差分析中K值为各级水平下桩顶水平位移/最大弯矩的均值，确认其对应荷载等级（是否为2000N）[P.21, 表13, 表14]",
+          "核对多目标综合判定表32中各方法最优组合差异（D2与D3）及最终推荐A3B3C1D3的判定依据 [P.31, 表32]"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "year": "2010",
+      "authors": "Guo Wei Dong, Qin H. Y.",
+      "title": "Thrust and bending moment of rigid piles subjected to moving soil",
+      "journal": "Canadian Geotechnical Journal",
+      "category": "土体侧向位移对桩的影响",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "土体侧向位移对桩的影响/Guo和Qin - 2010 - Thrust and bending moment of rigid piles subjected to moving soil.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 18,
+        "char_count": 47476,
+        "table_count": 5,
+        "suspected_scanned": false,
+        "text_md": "土体侧向位移对桩的影响/Guo和Qin - 2010 - Thrust and bending moment of rigid piles subjected to moving soil.md",
+        "tables_md": "土体侧向位移对桩的影响/Guo和Qin - 2010 - Thrust and bending moment of rigid piles subjected to moving soil_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "土体侧向位移对桩的影响/Guo和Qin - 2010 - Thrust and bending moment of rigid piles subjected to moving soil_card.md",
+        "study_type": "模型试验+理论分析（含现场试验与离心试验数据验证）",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文献通过砂土中刚性模型桩（等截面直桩）在侧向土体位移下的试验，建立了最大弯矩与最大侧向推力（桩身剪力）的线性相关关系，并给出了简化解析表达式，为侧向受荷桩的桩土传力分析提供了验证基准，但未涉及挤扩支盘桩的承力盘效应。",
+        "loading_path": "土体侧移(被动) [P.2]",
+        "pile_type_and_geometry": "等截面直桩（铝管桩），桩长L=1200 mm，埋深700 mm；两种外径d=32 mm（壁厚1.5 mm，EpIp=1.17 kNm²）和d=50 mm（壁厚2 mm，EpIp=6.09 kNm²）；无承力盘 [P.4]",
+        "control_group": "无等截面直桩与挤扩支盘桩的对照；但包含不同桩径（32 mm与50 mm）、不同竖向荷载（0与294 N）及不同滑动深度（125~350 mm）的组内对比 [P.6, 表1]",
+        "output_metrics": "主要输出指标：桩顶水平位移yt、弯矩剖面M、剪力剖面T（即桩身剪力，单位N）、土反力剖面（由弯矩二次微分得到，单位未明确）、最大弯矩Mmax、最大剪力Tmax、Mmax深度dmax；未直接给出单点土压力或单位桩长土反力的数值 [P.5, 图10-17, 表1]",
+        "has_numerical_model": false,
+        "method_and_software": "不适用（论文为模型试验+简化解析理论分析，未建立数值模型）",
+        "key_findings": [
+          "最大弯矩Mmax与最大侧向推力Tmax（桩身剪力）呈线性相关，无论土体位移大小，模型试验中Mmax/(TmaxL)约为0.357 [P.10, 图19]；现场试验中该比值在0.10~0.62范围内，滑动层中约为0.25 [P.15-16, 表5, 图21]。",
+          "施加竖向荷载（294 N，约为压桩阻力的7%~9%）使32 mm桩的Mmax增大约60%，50 mm桩增大约30%，且Mmax深度增大约50% [P.7, P.17]。",
+          "在相似模型桩尺寸下，不同加载方式（平移式与旋转式）可导致3~5倍的Mmax差异 [P.14, P.17]。",
+          "Mmax随框架位移wf的演化分为三个阶段：小位移段（RL<0.17）响应微小；三角形位移剖面段线性增长；梯形剖面段趋于恒定或缓慢增长 [P.7-8, 图18]。",
+          "提出了简化表达式：Tmax=(wf-wi)kL/4，Mmax=(wf-wi)kL²/(10~27)，其中wi为初始框架位移（约30~37 mm），k为地基反力模量 [P.12, 式5-6]。"
+        ],
+        "manual_check_items": [
+          "建议核对图19中Mmax与Tmax线性关系的拟合系数0.357的具体推导过程及适用范围 [P.10, 图19]。",
+          "建议核对表5中现场试验桩的Tmax估算方法（弹性与弹塑性理论）及Mmax/(TmaxL)比值的分布范围 [P.15-16, 表5]。",
+          "建议核对式(6)中系数10~27的取值依据及不同工况下的选用原则 [P.12]。",
+          "建议核对图18中不同滑动深度下Mmax与RL关系的实测数据点及理论预测曲线的对比细节 [P.13, 图18]。"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "year": "1995",
+      "authors": "Poulos H. G., Chen L. T., Hull T. S.",
+      "title": "侧向土体位移作用下单桩的模型试验",
+      "journal": "Soils and Foundations",
+      "category": "土体侧向位移对桩的影响",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "土体侧向位移对桩的影响/01_Poulos_1995_Model_tests_single_piles.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片(译本)",
+      "extract": {
+        "status": "ok",
+        "pages": 8,
+        "char_count": 224,
+        "table_count": 0,
+        "suspected_scanned": true,
+        "text_md": "土体侧向位移对桩的影响/01_Poulos_1995_Model_tests_single_piles.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "土体侧向位移对桩的影响/01_Poulos_1995_Model_tests_single_piles_card.md",
+        "study_type": "模型试验",
+        "suggested_sections": [
+          "2",
+          "4"
+        ],
+        "relevance_note": "该文献为等截面直桩在侧向土体位移（被动加载）下的室内模型试验，未涉及挤扩支盘桩或承力盘，但提供了桩头约束、土层埋入比和桩径对弯矩分布的影响规律及边界元验证方法，可作为本综述中被动加载路径下桩土传力机制与验证边界的对照参考。",
+        "loading_path": "土体侧移(被动)：通过试验箱内两块铰接钢板的上半部分绕铰链旋转，带动上部砂土发生水平位移，位移沿深度呈三角形分布，砂面处最大、铰链深度处为零 [P.1]",
+        "pile_type_and_geometry": "等截面直桩（铝管），共3根仪器化模型桩：桩1外径25 mm、壁厚1.2 mm、总长1000 mm、抗弯刚度3.6×10^8 kN·mm²；桩2外径35 mm、壁厚1.5 mm、总长1000 mm、抗弯刚度12.0×10^8 kN·mm²；桩3外径50 mm、壁厚2.0 mm、总长1000 mm、抗弯刚度50.0×10^8 kN·mm²；无盘径、盘高、盘位、盘数、盘间距、盘面形状（等截面直桩，不适用）[P.2, 表1]",
+        "control_group": "有同工况等截面直桩对照：以直径25 mm自由桩头“标准”试验（Lu=350 mm, Ls=325 mm, L=675 mm）为基准，其他试验在土层厚度、桩径或桩头约束条件上与之对比；对照条件在土层、主桩径、桩长、边界或荷载方面并非完全一致，而是系统变化单一参数 [P.3, P.4, 表2]",
+        "output_metrics": "主要输出指标为桩身弯矩分布（沿桩身10组全桥应变计测量）和最大弯矩；未直接测量土压力或单位桩长土反力，土体位移为施加的边界条件（砂面位移y）；弯矩单位为kN·mm [P.2, P.3, 图2]",
+        "has_numerical_model": true,
+        "method_and_software": "采用PALLAS程序，基于简化边界元分析方法，将桩理想化为弹性梁、土体理想化为弹性连续体，并对桩土界面压力设置极限值；通过荷载增量使单元逐个达到破坏，将问题作为一系列基本线性问题求解 [P.5, P.6]",
+        "key_findings": [
+          "在土体密度保持不变时，桩中最大弯矩的大小取决于桩头约束条件、上部移动土层深度与桩埋入长度之比（Lu/L、Ls/L）以及桩径和桩的刚度；最大弯矩位置通常位于移动砂层与稳定砂层交界面附近 [P.1, P.3, P.4, 图2, 图3]",
+          "当Ls远小于Lu时，移动土体倾向于带着桩一起移动，桩中弯矩较小，表现为“短桩”响应模式；当Lu远小于Ls时，移动土体倾向于从桩周流过，弯矩也较小，形成“流动”模式；当Ls与Lu接近时，桩呈“中间”模式，弯矩达到峰值 [P.4, P.5, 图3]",
+          "固定桩头条件下，桩头处出现较大负弯矩，最大正弯矩比相应的自由桩头工况减小约17%，其位置向上移动至稳定土层与不稳定土层交界面以上 [P.5, 图4]",
+          "最大弯矩随桩径增大而增大；归一化最大弯矩Mmax d^2/(yEI)在不同桩径下基本相同，约为1.3×10^-3至1.8×10^-3 [P.5, P.6, 图5]",
+          "采用PALLAS边界元分析预测，理论预测值与实测值总体吻合良好，预测最大弯矩与实测值的偏差通常在±20%以内；所有工况的最大弯矩位置均预测得很好 [P.8]"
+        ],
+        "manual_check_items": [
+          "建议人工精读时回到原PDF核对图2（弯矩分布及M-y关系）[P.3]、图3（最大弯矩与无量纲埋入长度关系及归一化）[P.4]、图5（最大弯矩与桩径关系及归一化）[P.6]中的具体数值和曲线趋势。",
+          "建议人工精读重点核对表2和表3中各试验工况的Lu、Ls、L、ymax及最大弯矩数值，以及图6至图10中理论预测与实测对比的偏差幅度和分布形状 [P.4, P.7, P.8]。",
+          "建议人工精读核对理论预测中土体参数取值（Es=0.025z、泊松比0.3、pu=4.6pp、桩土相对位移极限值0.1 mm）的依据及适用性 [P.6]。",
+          "建议人工精读核对固定桩头试验中桩头约束的具体实现方式（水平及/或竖向移动和转动约束）及其对弯矩分布的影响 [P.2, P.5]。"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "year": "2020",
+      "authors": "Bian Xuecheng, Liang Yuwei, Zhao Chuang 等",
+      "title": "Centrifuge testing and numerical modeling of single pile and long-pile groups adjacent to surcharge loads in silt soil",
+      "journal": "Transportation Geotechnics",
+      "category": "土体侧向位移对桩的影响",
+      "doi": "10.1016/j.trgeo.2020.100399",
+      "has_pdf": false,
+      "source_pdf": "",
+      "stage": "missing_pdf",
+      "stage_label": "缺 PDF(已掠过)",
+      "extract": {
+        "status": "missing_pdf",
+        "pages": null,
+        "char_count": null,
+        "table_count": null,
+        "suspected_scanned": false,
+        "text_md": "",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "pending",
+        "card_md": "",
+        "study_type": "",
+        "suggested_sections": [],
+        "relevance_note": "",
+        "loading_path": "",
+        "pile_type_and_geometry": "",
+        "control_group": "",
+        "output_metrics": "",
+        "has_numerical_model": false,
+        "method_and_software": "",
+        "key_findings": [],
+        "manual_check_items": []
+      }
+    },
+    {
+      "id": "P07",
+      "year": "2026",
+      "authors": "宋粤牛, 高笑娟, 陈向琳 等",
+      "title": "堆载条件下支盘桩水平荷载模型试验研究",
+      "journal": "建筑技术",
+      "category": "承力盘对桩土侧向传力的影响",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "承力盘对桩土侧向传力的影响/宋粤牛 等 - 2026 - 堆载条件下支盘桩水平荷载模型试验研究.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 5,
+        "char_count": 8797,
+        "table_count": 2,
+        "suspected_scanned": false,
+        "text_md": "承力盘对桩土侧向传力的影响/宋粤牛 等 - 2026 - 堆载条件下支盘桩水平荷载模型试验研究.md",
+        "tables_md": "承力盘对桩土侧向传力的影响/宋粤牛 等 - 2026 - 堆载条件下支盘桩水平荷载模型试验研究_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "承力盘对桩土侧向传力的影响/宋粤牛 等 - 2026 - 堆载条件下支盘桩水平荷载模型试验研究_card.md",
+        "study_type": "模型试验",
+        "suggested_sections": [
+          "3"
+        ],
+        "relevance_note": "通过室内模型试验研究桩侧竖向堆载（被动侧移工况）下支盘桩水平受力响应，涉及桩身弯矩与桩侧土压力分布，但未涉及桩顶水平荷载主动工况下的传力机制对比。",
+        "loading_path": "土体侧移(被动)：桩侧竖向堆载诱发土体侧向位移，同时桩顶施加水平荷载（主动），属于共同作用 [P.1, 摘要; P.2, 表2]",
+        "pile_type_and_geometry": "挤扩支盘桩（单桩），主桩径d=60 mm，壁厚1 mm，桩长L=900 mm；承力盘盘高80 mm、盘径D=120 mm；桩Ⅰ盘距桩顶410 mm，桩Ⅱ盘距桩顶640 mm；每桩1个承力盘 [P.1]",
+        "control_group": "有同工况等截面直桩对照？无。对照为同桩型不同堆载工况（无堆载、桩前堆载、桩后堆载、垂直加载侧堆载），土层、桩径、桩长、边界及水平荷载条件一致 [P.2, 表2]",
+        "output_metrics": "主要输出指标：桩顶水平位移（百分表）、桩身弯矩（应变片计算）、桩侧土压力（土压力盒，单点土压力，单位kPa）。土压力为特定测点（c1~c4, d1~d4）的单点土压力值，未换算为单位桩长土反力或盘段接触力合力 [P.2, 图1; P.3, 图5; P.4, 图7, 图8]",
+        "has_numerical_model": false,
+        "method_and_software": "不适用",
+        "key_findings": [
+          "桩侧竖向堆载可提高支盘桩水平极限承载力，桩后堆载提升效果最显著：桩Ⅰ水平极限承载力在桩前、桩后、垂直加载侧堆载下分别增加88.69%、18.24%、19.50%；桩Ⅱ分别增加94.13%、25.16%、19.94% [P.3, 图3]",
+          "堆载位置显著改变桩身弯矩分布：桩前堆载使桩身弯矩增大（峰值增幅15.9%），桩后堆载使桩身弯矩减小（最大弯矩下降25.4%），垂直加载方向堆载对桩身弯矩影响微弱 [P.4, 图6]",
+          "桩后堆载时，桩后土体抑制承力盘倾覆，减小桩身位移，桩前及桩后受压侧土压力减小；桩后堆载下c1、c2测点土压力较无堆载分别降低83.91%、68.21% [P.5, 图7]",
+          "承力盘位置影响水平承载性能：承力盘距桩顶越近，水平承载力越强；桩Ⅰ（盘距桩顶410 mm）水平极限承载力为桩Ⅱ（盘距桩顶640 mm）的113.93%~120.60% [P.3]"
+        ],
+        "manual_check_items": [
+          "核对图3荷载-位移曲线中桩Ⅰ、桩Ⅱ在各级堆载工况下的水平极限承载力具体数值及提升百分比 [P.3, 图3]",
+          "核对图6中桩Ⅰ在水平荷载200 N时不同堆载工况下的桩身弯矩峰值及增幅数据 [P.4, 图6]",
+          "核对图7中桩Ⅰ在400 N水平荷载下c1、c2测点土压力值及降幅 [P.5, 图7]",
+          "核对图8中桩后堆载条件下d1~d4测点土压力值及分布规律 [P.5, 图8]"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "year": "2024",
+      "authors": "柳 威振, 冯 亚伟, 侯 晋杰",
+      "title": "基于ABAQUS基坑开挖对邻近支盘桩的影响分析",
+      "journal": "山西建筑",
+      "category": "承力盘对桩土侧向传力的影响",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "承力盘对桩土侧向传力的影响/柳 等 - 2024 - 基于ABAQUS基坑开挖对邻近支盘桩的影响分析.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 4,
+        "char_count": 9011,
+        "table_count": 1,
+        "suspected_scanned": false,
+        "text_md": "承力盘对桩土侧向传力的影响/柳 等 - 2024 - 基于ABAQUS基坑开挖对邻近支盘桩的影响分析.md",
+        "tables_md": "承力盘对桩土侧向传力的影响/柳 等 - 2024 - 基于ABAQUS基坑开挖对邻近支盘桩的影响分析_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "承力盘对桩土侧向传力的影响/柳 等 - 2024 - 基于ABAQUS基坑开挖对邻近支盘桩的影响分析_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "3"
+        ],
+        "relevance_note": "该文通过三维有限元模拟基坑开挖引起的土体侧移对邻近支盘桩的影响，分析了桩身轴力、弯矩和水平位移，并与等截面直桩对比，涉及被动加载路径下承力盘对桩身内力分布的影响，但未直接给出土反力或盘段接触力的量化结果。",
+        "loading_path": "土体侧移(被动)（基坑开挖引起坑外土体向坑内移动，导致邻近桩承受侧向土压力）[P.1-2]",
+        "pile_type_and_geometry": "支盘桩：桩长10 m，主桩径0.6 m，盘径1.2 m，盘高0.6 m，盘数2个，第一个承力盘距桩底2.4 m，盘间净距2.4 m；对照等截面直桩：同直径0.6 m，同桩长10 m [P.1]",
+        "control_group": "有同工况等截面直桩对照，对照条件（土层、主桩径、桩长、边界、荷载）一致[P.1-2]",
+        "output_metrics": "输出指标：桩身轴力（单位kN或kPa，图4、5、11、12）、桩身弯矩（单位kN·m，图6、7、13、14）、水平位移（单位mm，图8、9）、地下连续墙水平位移（图10、15）；未直接给出土压力或单位桩长土反力，轴力为桩身截面内力[P.2-3]",
+        "has_numerical_model": true,
+        "method_and_software": "三维整体有限元法，软件ABAQUS [P.1]",
+        "key_findings": [
+          "支盘桩桩身轴力在每个承力盘的上端至下端急剧下降，离桩底越近，承力盘上下端减小的幅度越大，减少的轴力完全由承力盘承担并传递到盘底土层[P.2, 图4]",
+          "随着开挖深度增加，桩身轴力和弯矩不断增大；基坑开挖完成后，支盘桩与同直径等截面普通桩的桩顶轴力基本相同，但桩底轴力相差较大，分别为50.1 kN和156.3 kN，后者是前者的3.1倍[P.2, 图4、图5]",
+          "支盘桩弯矩分布均匀，出现多个极值，在第二个盘位置（距桩顶7 m处）弯矩出现突变（极小值）；支盘桩最大弯矩略小于普通直桩，后者是前者的1.1倍[P.2, 图6、图7]",
+          "随着支盘桩距离基坑间距的增加，桩身轴力不断减小，间距从2.5 m增至5.0 m时轴力减小幅度最大，间距大于7.5 m后轴力减小幅度很小；同直径等截面普通桩的轴力随间距变化幅度较均匀[P.3, 图11、图12]",
+          "支盘桩和同直径等截面普通桩的水平位移在趋势和数值上无明显区别，最大值均在桩底[P.2-3, 图8、图9]"
+        ],
+        "manual_check_items": [
+          "核对图4和图5中支盘桩与直桩轴力曲线的具体数值及盘端轴力突降幅度（P.2）",
+          "核对图6和图7中弯矩极值位置及支盘桩与直桩最大弯矩的比值1.1是否准确（P.2）",
+          "核对图11和图12中不同间距下轴力变化曲线，确认间距影响临界值7.5 m的表述（P.3）",
+          "核对桩顶竖向荷载的具体数值是否在原文中提及（P.1-2）",
+          "核对模型校准仅依据文献[7]的定性对比，是否有其他定量验证（P.2）"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "year": "2007",
+      "authors": "王 树仁, 李 启民, 武 崇福 等",
+      "title": "荷载作用下挤扩支盘桩支护特性数值模拟分析",
+      "journal": "岩土力学",
+      "category": "承力盘对桩土侧向传力的影响",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "承力盘对桩土侧向传力的影响/王 等 - 2007 - 荷载作用下挤扩支盘桩支护特性数值模拟分析.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 5,
+        "char_count": 7289,
+        "table_count": 1,
+        "suspected_scanned": false,
+        "text_md": "承力盘对桩土侧向传力的影响/王 等 - 2007 - 荷载作用下挤扩支盘桩支护特性数值模拟分析.md",
+        "tables_md": "承力盘对桩土侧向传力的影响/王 等 - 2007 - 荷载作用下挤扩支盘桩支护特性数值模拟分析_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "承力盘对桩土侧向传力的影响/王 等 - 2007 - 荷载作用下挤扩支盘桩支护特性数值模拟分析_card.md",
+        "study_type": "试验+数值",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文通过室内模型试验与FLAC2D数值模拟，对比了基坑顶面堆载（被动侧移）条件下悬臂直桩与挤扩支盘桩的桩顶位移、轴力与弯矩分布，并分析了双排挤扩桩的受力特性，可为承力盘对桩土侧向传力与弯矩分布影响的综述提供被动加载路径下的对比证据，但未直接给出土反力/盘段接触力的定量结果。",
+        "loading_path": "土体侧移(被动)：在基坑顶面桩侧（非临空侧）进行分级堆载，模拟地表堆载诱发桩侧土体侧移 [P.2, 2.1.2；P.3, 2.2.2]",
+        "pile_type_and_geometry": "模型试验与单排数值模拟：钢筋混凝土悬臂直桩与钢筋混凝土上支下连挤扩桩；主桩直径148 mm，桩长1800 mm，挤扩体（盘）直径306 mm；模型桩中心间距298 mm；盘数、盘高、盘间距、盘面形状原文未提及 [P.2, 2.1.1, 图1]。双排挤扩桩数值模拟：设计直径141 mm，桩长1800 mm，挤扩头直径310 mm，双排桩中心距400 mm，前后排中心距150 mm [P.4, 3.1, 图9]",
+        "control_group": "有同工况等截面直桩对照：模型试验与单排数值模拟均设置钢筋混凝土直桩与挤扩桩两种类型，土层、主桩径（148 mm）、桩长（1800 mm）、边界条件与分级堆载工况一致 [P.2, 2.1.1, 图1；P.3, 2.2.2]",
+        "output_metrics": "主要输出指标：桩顶水平位移（图2、图6）、位移矢量场（图4、图10）、水平位移场（图5、图11）、桩身轴力图（图7、图12，单位N）、桩身弯矩图（图8、图13，单位N·m）。原文未给出单点土压力、单位桩长土反力或盘段接触力合力的定量结果，仅通过桩身梁单元内力（轴力、弯矩）反映传力特性 [P.2, 图2；P.3, 图4~图8；P.4, 图10~图13]",
+        "has_numerical_model": true,
+        "method_and_software": "采用FLAC2D有限差分程序构建二维平面计算模型，桩基采用梁支护结构单元模拟；模型范围宽×高=3.0 m×2.8 m，共划分四边形单元7224个 [P.2, 2.2.1；P.3, 2.2.3]",
+        "key_findings": [
+          "当堆载q=208.3 kPa时，单排悬臂直桩桩顶最大水平位移为22.5 mm，单排挤扩桩为10 mm；同一荷载条件下挤扩桩桩顶最大水平位移较直桩减小30%~60%，模型试验与数值模拟趋势一致 [P.3, 2.2.3(2)(3), 图5、图6]",
+          "当q=208.3 kPa时，直桩与挤扩桩最大轴力分别为2.058×10⁴ N和1.68×10⁴ N，挤扩桩最大轴力仅为直桩的81.6%；最大弯矩分别为2.26×10³ N·m和1.22×10³ N·m，挤扩桩最大弯矩仅为直桩的54.0%，表明支与盘起到降低最大弯矩值的效果 [P.3, 图7；P.4, 图8]",
+          "双排挤扩桩在q=208.3 kPa时桩顶最大水平位移为4.0 mm，远小于单排挤扩桩的10.0 mm；最大轴力和最大弯矩分别为1.455×10⁴ N和5.874×10² N·m，明显小于同等条件下单排挤扩桩，双排挤扩桩弯矩图与水平荷载下悬臂式二层框架结构弯矩图基本一致、正负交递变化 [P.4, 3.2.2、3.2.3；P.5, 图12、图13]"
+        ],
+        "manual_check_items": [
+          "核对图2与图6中模型试验与数值模拟的桩顶水平位移曲线对应关系及加载级序（50.8、83.3、125.0、166.7、50.8 kPa）的具体含义 [P.2, 图2；P.3, 图6]",
+          "核对图7、图8中轴力与弯矩云图标注的最大值（2.058×10⁴ N、1.68×10⁴ N、2.26×10³ N·m、1.22×10³ N·m）与正文数值的一致性 [P.3, 图7；P.4, 图8]",
+          "核对图12、图13双排挤扩桩轴力与弯矩图中各标注值的对应关系及弯矩正负交递变化位置 [P.5, 图12、图13]",
+          "核对表1中桩与土参数（体积模量、剪切模量与弹性模量、泊松比的换算一致性）及接触面参数Kn=Ks=15 MPa、fric=15的单位与取值依据 [P.2, 2.2.1；P.3, 表1]",
+          "核对双排挤扩桩几何参数（设计直径141 mm、挤扩头直径310 mm、排距150 mm、桩中心距400 mm）与单排桩（148 mm、306 mm、298 mm）的差异是否影响对比条件的一致性 [P.2, 2.1.1；P.4, 3.1]"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "year": "2021",
+      "authors": "高笑娟, 雷居强, 周胜男",
+      "title": "分层土中支盘桩水平承载特性模型试验研究",
+      "journal": "建筑技术",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "高笑娟 等 - 2021 - 分层土中支盘桩水平承载特性模型试验研究.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 4,
+        "char_count": 7911,
+        "table_count": 0,
+        "suspected_scanned": false,
+        "text_md": "根目录/高笑娟 等 - 2021 - 分层土中支盘桩水平承载特性模型试验研究.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/高笑娟 等 - 2021 - 分层土中支盘桩水平承载特性模型试验研究_card.md",
+        "study_type": "模型试验",
+        "suggested_sections": [
+          "3",
+          "4"
+        ],
+        "relevance_note": "通过室内水平静载模型试验研究分层土中支盘桩单桩与群桩的桩顶位移、桩身弯矩和桩侧土压力，直接涉及承力盘位置对土反力与弯矩分布的影响，但未涉及侧向加载路径（被动桩）及数值验证。",
+        "loading_path": "桩顶水平荷载(主动) [P.1, P.2]",
+        "pile_type_and_geometry": "挤扩支盘桩（仅设扩大盘，无分支）；单桩：薄壁镀锌钢管，长900 mm，外径60 mm，壁厚1 mm；扩大盘高80 mm，直径130 mm；中盘桩盘位桩顶以下约400 mm（桩身中部），上盘桩盘位桩顶以下250 mm（桩身靠上）；群桩：4根上盘桩正方形布桩，桩间距3d=180 mm，承台高50 mm、长宽300 mm，桩顶与承台固接（锚入3 mm），高桩承台（承台底面与土顶面不接触）[P.2]",
+        "control_group": "有同工况等截面直桩对照？未提及；但有同规格不同盘位单桩（中盘桩 vs 上盘桩）及分层土 vs 均质土（上层土加固）的对比 [P.2, P.3]",
+        "output_metrics": "桩顶水平位移（mm）；桩身弯矩（N·m，由应变片实测应变按式(1)计算）；桩身受压侧土压力（kPa，由埋设在桩侧土中距桩身侧面约50 mm处的土压力盒实测换算，为单点土压力）[P.2, P.3, P.4]",
+        "has_numerical_model": false,
+        "method_and_software": "不适用",
+        "key_findings": [
+          "扩大盘位置相同时，分层土中桩顶水平位移较大；中盘桩在1000 N荷载时分层土和均质土中位移分别为8.03 mm和6.32 mm，后者比前者减小21.3%；上盘桩在1000 N荷载时分层土和均质土中位移分别为7.32 mm和2.97 mm，后者比前者减小62.3% [P.3]",
+          "相同土层中，均质土条件下1000 N荷载时上盘桩位移比中盘桩减小53%，分层土中减小8.8%，说明上盘桩抵抗水平荷载能力更强，扩大盘宜靠上设置 [P.3]",
+          "单桩桩身最大弯矩出现在土层表面以下0.2~0.25 m（桩入土深度的0.25~0.31倍）；中盘桩最大弯矩位置靠上（桩顶以下约0.35 m），上盘桩最大弯矩位置靠下（扩大盘下断面附近）；中盘桩分层土与均质土最大弯矩分别为173.62 N·m和154.22 N·m（减小11.1%），上盘桩分别为209.89 N·m和150.86 N·m（减小28.1%）[P.3]",
+          "群桩对应荷载800 N与单桩200 N对比：分层土中单桩和群桩水平位移分别为0.48 mm和0.7859 mm，群桩位移大于单桩，群桩效应明显；土层加固后单桩和群桩水平位移分别为0.229 mm和0.166 mm，群桩位移略小于单桩，群桩效应减弱 [P.3]",
+          "分层土中群桩前排桩桩身弯矩为单桩的3.55倍，加固后为2.8倍；分层土中群桩前排桩与后排桩弯矩之比为1.66，加固后为1.61 [P.3, P.4]",
+          "分层土和均质土中中盘桩侧土压力最大值分别为482.4 kPa和262.4 kPa（减小34.7%）；上盘桩分别为697.7 kPa和262.4 kPa（减小62.4%）；换算到同等深度后，分层土中中盘桩和上盘桩土压力分别为358.4 kPa和697.7 kPa（后者大99.7%），土层加固后上部最大土压力值基本相等 [P.4]",
+          "分层土时群桩前排桩与后排桩最大土压力比值为1.59，加固后为1.33；分层土中群桩前排桩与单桩受压侧土压力之比为1.47，加固后为1.43 [P.4]"
+        ],
+        "manual_check_items": [
+          "核对图1中应变片和土压力盒的具体布置位置、编号及间距，确认土压力盒埋深与桩身截面的对应关系 [P.2, 图1]",
+          "核对式(1)中b0、E、I等参数的具体取值及弯矩计算过程 [P.2]",
+          "核对群桩试验中单桩与群桩对比时荷载取值（群桩800 N vs 单桩200 N）的依据及位移、弯矩、土压力数据的对应关系 [P.3, P.4]",
+          "核对中盘桩土压力换算到与上盘桩同等深度位置的具体换算方法及数据 [P.4]"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "year": "2025",
+      "authors": "Li Shuanglong, Deng Zhiping, Wei Limin 等",
+      "title": "Lateral behavior of high-speed railway bridge pile foundation in soft soils under adjacent surcharge loads considering time-dependent characteristics",
+      "journal": "Alexandria Engineering Journal",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "Li 等 - 2025 - Lateral behavior of high-speed railway bridge pile foundation in soft soils under adjacent surcharge.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 17,
+        "char_count": 48159,
+        "table_count": 3,
+        "suspected_scanned": false,
+        "text_md": "根目录/Li 等 - 2025 - Lateral behavior of high-speed railway bridge pile foundation in soft soils under adjacent surcharge.md",
+        "tables_md": "根目录/Li 等 - 2025 - Lateral behavior of high-speed railway bridge pile foundation in soft soils under adjacent surcharge_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/Li 等 - 2025 - Lateral behavior of high-speed railway bridge pile foundation in soft soils under adjacent surcharge_card.md",
+        "study_type": "试验+数值",
+        "suggested_sections": [
+          "2",
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文研究软土中高速铁路桥梁桩基在邻近堆载下的被动侧向响应，采用现场原型试验与嵌入UMAT的3D有限元模型，揭示了桩侧附加荷载与桩间土拱应力随时间演化机制，但研究对象为等截面直桩群桩，未涉及挤扩支盘桩，对承力盘影响无直接证据，仅可作为被动侧向加载路径与桩土传力时间效应验证边界的参考。",
+        "loading_path": "土体侧移(被动)：邻近堆载（土袋）诱发软土侧向位移，对桩产生被动侧向荷载 [P.2-3]",
+        "pile_type_and_geometry": "等截面钻孔灌注桩单排群桩（3根桩），桩径d=1.0 m，桩长L=45.0 m，桩间距3.0 m，桩顶与承台固接；未涉及挤扩支盘桩、盘径、盘高、盘位、盘数、盘间距、盘面形状 [P.2, 表2, 图3]",
+        "control_group": "无同工况等截面直桩对照；本文为等截面直桩群桩自身在不同堆载距离与荷载工况下的对比，未设置挤扩支盘桩对照 [P.2-4]",
+        "output_metrics": "主要输出指标包括桩身弯矩剖面、桩身挠度剖面、桩顶位移、桩侧法向土压力（CPRESS，单点接触压力，单位Pa）、桩侧节点总接触压力与附加接触压力（单点土压力口径，单位Pa）、桩间土水平应力S11（单点土应力，单位Pa）、等效塑性应变PEEQ、孔隙水压力；未采用单位桩长土反力或盘段接触力合力口径 [P.4-5, 图6, 图7; P.9-11, 图12, 图13, 图16]",
+        "has_numerical_model": true,
+        "method_and_software": "基于ABAQUS的简化3D整体有限元模型，模型尺寸160 m×105 m×60 m，土体采用C3D8P单元，桩基采用C3D8单元；通过UMAT子程序嵌入Extended Koppejan模型模拟软土时间相关侧向变形 [P.6, 图8; P.7]",
+        "key_findings": [
+          "随荷载持续时间增加，桩身弯矩与挠度逐渐增大并趋于稳定；S5Q70工况下第1天至第4天最大弯矩和位移分别增加约17.2%和21.9%，第4天至第7天分别增加约8.4%和3.2% [P.5, 图7]",
+          "桩间水平土拱经历稳定、局部破坏和塑性流动三个阶段，桩侧被动荷载持续增大直至稳定，导致桩基时间相关侧向挠度；S10Q70工况下200天后最大位移和最大弯矩较3天时分别增加约8.2 mm和86.4 kN·m，S5Q70工况下分别增加约13.3 mm和155.7 kN·m [P.9, 图11; P.10-11, 图14, 图15]",
+          "桩侧法向土压力随时间增大但沿深度分布范围不变，最大弯矩深度和挠度转折深度不随堆载距离、荷载大小和时间改变；S10Q70工况下30天和300天时桩前侧最大附加压力分别约为堆载的0.59倍和0.81倍（70 kPa） [P.9-10, 图12, 图13]",
+          "软土层厚度、固结参数和桩土刚度比对桩响应的时间相关行为有显著影响：软土层越厚，堆载条件与荷载持续时间对桩行为影响越显著；桩土刚度比减小使桩趋于柔性，弯矩分布形态改变；Cs主导软土侧向变形随时间增长 [P.12-15, 图17, 图18, 图19]"
+        ],
+        "manual_check_items": [
+          "建议精读图13与图12，核对桩侧附加接触压力的提取口径（单点土压力，单位Pa）及其与堆载荷载的比值关系，确认是否可与支盘桩盘段接触力合力进行口径转换 [P.9-10, 图12, 图13]",
+          "建议精读第4.2节与图14、图15、图16，核对土拱应力S11的提取平面位置（A/B/C平面深度1.8、10.9、13.8 m）及时间增幅数据（16.7%、9.9%、15.9%），评估其作为桩间传力验证边界的适用性 [P.10-11, 图14, 图15, 图16]",
+          "建议精读第3.4节与图10，核对模型验证的误差统计口径（最大弯矩与最大位移的相对误差），确认验证工况是否覆盖不同堆载距离与持续时间 [P.7-8, 图10]",
+          "建议精读表3与第3.2节公式(2)-(5)，核对Extended Koppejan模型参数Cp、Cs的取值依据及UMAT实现细节，评估其用于支盘桩数值模拟的可行性 [P.7-8, 表3]"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "year": "2023",
+      "authors": null,
+      "title": "Lateral response of a pile group embedded in the transversely isotropic saturated soil due to surcharge loads",
+      "journal": "Engineering Analysis with Boundary Elements",
+      "category": "根目录",
+      "doi": "10.1016/j.enganabound.2023.07.023",
+      "has_pdf": false,
+      "source_pdf": "",
+      "stage": "missing_pdf",
+      "stage_label": "缺 PDF(已掠过)",
+      "extract": {
+        "status": "missing_pdf",
+        "pages": null,
+        "char_count": null,
+        "table_count": null,
+        "suspected_scanned": false,
+        "text_md": "",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "pending",
+        "card_md": "",
+        "study_type": "",
+        "suggested_sections": [],
+        "relevance_note": "",
+        "loading_path": "",
+        "pile_type_and_geometry": "",
+        "control_group": "",
+        "output_metrics": "",
+        "has_numerical_model": false,
+        "method_and_software": "",
+        "key_findings": [],
+        "manual_check_items": []
+      }
+    },
+    {
+      "id": "P13",
+      "year": "2023",
+      "authors": "Tingting Li, Min Yang, Xiaocen Chen",
+      "title": "Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Loading and Foundation Excavation",
+      "journal": "Sustainability",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "2023 - Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Load.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 13,
+        "char_count": 31674,
+        "table_count": 1,
+        "suspected_scanned": false,
+        "text_md": "根目录/2023 - Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Load.md",
+        "tables_md": "根目录/2023 - Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Load_tables.md"
+      },
+      "card": {
+        "status": "cached",
+        "card_md": "根目录/2023 - Lateral Deformation Response of an Adjacent Passive Pile under the Combined Action of Surcharge Load_card.md",
+        "study_type": "数值模拟+解析方法（两阶段法）",
+        "suggested_sections": [
+          "2",
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文献提出堆载与基坑开挖共同作用下被动桩侧向变形的两阶段简化分析方法，并通过现场试验与三维数值模拟验证，涉及侧向加载路径下桩身位移与内力计算，但未涉及挤扩支盘桩的承力盘效应，对综述中侧向受荷传力机制与验证边界有参考价值。",
+        "loading_path": "共同作用（堆载引起的被动侧向加载与基坑开挖引起的附加侧向应力共同作用）[P.1]",
+        "pile_type_and_geometry": "等截面直桩（单桩），桩径600 mm，桩长12.5 m，抗弯刚度2.2×10^5 kN·m^2；无承力盘 [P.8]",
+        "control_group": "未提及与等截面直桩的对照；验证部分与已发表试验和数值模拟结果进行对比 [P.7-9]",
+        "output_metrics": "主要输出指标为桩身侧向位移剖面；未明确给出土压力或土反力的具体定义与数值 [P.8-9, 图3-5]",
+        "has_numerical_model": true,
+        "method_and_software": "采用两阶段法：第一阶段用局部塑性变形理论和Boussinesq解计算堆载引起的被动侧向荷载，用Mindlin解计算开挖引起的附加侧向应力；第二阶段采用Pasternak地基模型和有限差分法求解桩身变形。数值验证采用PLAXIS 3D三维有限元模拟 [P.2, P.8]",
+        "key_findings": [
+          "堆载长度从5 m增至15 m，桩身最大水平位移增加33.9%；堆载宽度从1 m增至10 m，最大水平位移增加72.3%；堆载强度从5 kPa增至20 kPa，最大水平位移增加285.3%（从19 mm增至73.2 mm），表明堆载强度对桩侧向位移影响最显著 [P.10, 图6]",
+          "开挖长度从10 m增至20 m，桩身最大水平位移增加78.6%；开挖宽度从1 m增至10 m，最大水平位移增加43.9%；开挖深度从1.2 m增至5 m，最大水平位移增加143.9%，表明开挖深度影响最显著 [P.10-11, 图7]",
+          "提出的两阶段简化方法计算结果与已发表现场试验、离心模型试验及三维数值模拟结果总体吻合，可用于初步设计阶段快速评估堆载与开挖共同作用下被动桩的侧向变形 [P.9, 图3-5]"
+        ],
+        "manual_check_items": [
+          "建议核对图3中本文方法与其他学者（Shao等、Luan等、Li等、Deng等）计算结果的对比细节及误差范围 [P.8]",
+          "建议核对图5中解析方法与PLAXIS 3D数值模拟的位移剖面差异及作者对差异原因的解释 [P.9]",
+          "建议核对公式(13)-(23)中Pasternak模型参数G和k的取值依据及有限差分格式的边界条件处理 [P.6-7]",
+          "建议核对表1中软黏土和砂土参数的具体取值及来源（cu和z的定义） [P.9]"
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "year": "1996",
+      "authors": null,
+      "title": "3-D finite element modelling of pile groups adjacent to surcharge loads",
+      "journal": "Computers and Geotechnics",
+      "category": "根目录",
+      "doi": "10.1016/0266-352x(95)00001-q",
+      "has_pdf": false,
+      "source_pdf": "",
+      "stage": "missing_pdf",
+      "stage_label": "缺 PDF(已掠过)",
+      "extract": {
+        "status": "missing_pdf",
+        "pages": null,
+        "char_count": null,
+        "table_count": null,
+        "suspected_scanned": false,
+        "text_md": "",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "pending",
+        "card_md": "",
+        "study_type": "",
+        "suggested_sections": [],
+        "relevance_note": "",
+        "loading_path": "",
+        "pile_type_and_geometry": "",
+        "control_group": "",
+        "output_metrics": "",
+        "has_numerical_model": false,
+        "method_and_software": "",
+        "key_findings": [],
+        "manual_check_items": []
+      }
+    },
+    {
+      "id": "P15",
+      "year": "1997",
+      "authors": null,
+      "title": "Centrifuge Modelling of Pile Groups Adjacent to Surcharge Loads",
+      "journal": "Soils and Foundations",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "1997 - Centrifuge Modelling of Pile Groups Adjacent to Surcharge Loads.pdf",
+      "stage": "scanned",
+      "stage_label": "疑似扫描件",
+      "extract": {
+        "status": "cached",
+        "pages": 11,
+        "char_count": 308,
+        "table_count": 0,
+        "suspected_scanned": true,
+        "text_md": "根目录/1997 - Centrifuge Modelling of Pile Groups Adjacent to Surcharge Loads.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "pending",
+        "card_md": "",
+        "study_type": "",
+        "suggested_sections": [],
+        "relevance_note": "",
+        "loading_path": "",
+        "pile_type_and_geometry": "",
+        "control_group": "",
+        "output_metrics": "",
+        "has_numerical_model": false,
+        "method_and_software": "",
+        "key_findings": [],
+        "manual_check_items": []
+      }
+    },
+    {
+      "id": "P16",
+      "year": "2023",
+      "authors": "Limin Wei, Kaixin Zhang, Qun He, Chaofan Zhang",
+      "title": "Mechanical Response Analysis for an Active–Passive Pile Adjacent to Surcharge Load",
+      "journal": "Applied Sciences",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "2023 - Mechanical Response Analysis for an Active-Passive Pile Adjacent to Surcharge Load.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 15,
+        "char_count": 34130,
+        "table_count": 2,
+        "suspected_scanned": false,
+        "text_md": "根目录/2023 - Mechanical Response Analysis for an Active-Passive Pile Adjacent to Surcharge Load.md",
+        "tables_md": "根目录/2023 - Mechanical Response Analysis for an Active-Passive Pile Adjacent to Surcharge Load_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/2023 - Mechanical Response Analysis for an Active-Passive Pile Adjacent to Surcharge Load_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "2",
+          "3",
+          "4"
+        ],
+        "relevance_note": "该文献针对主动-被动桩（桩顶荷载+邻近堆载侧移）建立基于p-y曲线的有限差分解，并分阶段描述桩侧附加荷载，其桩身弯矩与土反力（附加线荷载）分布规律及验证边界可为综述中侧向加载路径下桩土传力分析提供参考，但未涉及挤扩支盘桩。",
+        "loading_path": "共同作用：桩顶主动荷载（竖向力、水平力、弯矩）与邻近堆载引起的被动侧向土体位移共同作用 [P.2]",
+        "pile_type_and_geometry": "等截面单桩（主动-被动桩）；桩顶与地面齐平；桩长L、桩径d等几何参数在参数分析中未固定，验证案例中：主动桩案例为钢管桩，埋深45 m，直径1.2 m [P.9]；被动桩案例为钻孔灌注桩，桩长45 m，直径1.0 m，桩间距3.0 m [P.10]",
+        "control_group": "无同工况等截面直桩对照；仅分别用纯主动桩案例和纯被动桩案例验证计算方法 [P.9-P.12]",
+        "output_metrics": "输出指标包括桩顶水平位移、桩身弯矩、剪力、桩侧土反力（p）及附加荷载q(z)（单位kN/m，为沿桩长的线荷载集度，由附加水平应力乘以桩径d得到）[P.4, 式(7)]；p-y曲线中p为桩侧极限土阻力（单位kPa），y为桩身水平位移 [P.10, 表1]；未输出单点土压力或盘段接触力合力",
+        "has_numerical_model": true,
+        "method_and_software": "基于Winkler地基梁模型，建立桩身挠曲微分方程，采用有限差分法求解，自编程序DIAPP [P.2, P.8-P.9]",
+        "key_findings": [
+          "对于给定堆载条件，桩周土体在不同深度可能处于塑性流动、弹塑性或弹性状态，分阶段描述附加荷载有助于准确计算和分析桩基 [P.13]",
+          "三种适用于软黏土的p-y曲线计算的桩顶水平位移和桩身最大弯矩排序为：Zhang模型 > Wang模型 > Matlock模型；桩顶水平位移和最大弯矩随水平荷载非线性增长，变化趋势与实测一致，Zhang模型计算值最接近实测 [P.10, 图6; P.13]",
+          "邻近堆载引起的桩身位移沿深度逐渐减小；被动荷载下桩身水平位移的影响深度显著大于主动荷载工况（被动工况约22 m和28 m，主动工况弹性分析约9.4 m）；桩身弯矩极值出现在软硬土层交界面附近 [P.11-P.12, 图7、图8; P.14]",
+          "当堆载距离e从5 m（0.5B）增至15 m（1.5B）时，桩侧最大附加荷载从99.54 kN/m降至20.40 kN/m，降幅约79.5%，最大附加荷载位置从约10.5 m（0.23L）上移至约5.0 m（0.11L）；当堆载宽度B从5 m增至15 m时，最大附加荷载从21.16 kN/m增至71.52 kN/m，约2.4倍，最大附加荷载位置从约7 m（0.16L）下移至约8.5 m（0.19L）[P.13, 图9]"
+        ],
+        "manual_check_items": [
+          "建议核对图6中三种p-y曲线计算的桩顶水平位移和最大弯矩与实测值的具体对比数据，以及Zhang模型被选为后续分析依据的理由 [P.10]",
+          "建议核对图7和图8中工况1和工况2的桩身位移与弯矩计算值与实测值的详细对比，特别是工况1中最大弯矩相对误差44.6%的原因 [P.11-P.12]",
+          "建议核对图9中附加荷载随深度变化的曲线，以及堆载距离和宽度对最大附加荷载及其位置影响的定量描述 [P.13]",
+          "建议核对式(7)中附加荷载q(z)的定义（σx(z)·d）及单位，确认其为沿桩长的线荷载集度（kN/m）[P.4]",
+          "建议核对表2中土层参数与文献[6]原始试验数据的对应关系 [P.11]"
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "year": "2021",
+      "authors": "Harutus Phoban, Uma Seeboonruang, Prateep Lueprasert",
+      "title": "Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising",
+      "journal": "Applied Sciences",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "2021 - Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "cached",
+        "pages": 19,
+        "char_count": 38565,
+        "table_count": 4,
+        "suspected_scanned": false,
+        "text_md": "根目录/2021 - Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising.md",
+        "tables_md": "根目录/2021 - Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising_tables.md"
+      },
+      "card": {
+        "status": "cached",
+        "card_md": "根目录/2021 - Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising_card.md",
+        "study_type": "数值模拟",
+        "suggested_sections": [
+          "0"
+        ],
+        "relevance_note": "该文研究地下水位上升引起的单桩桩土相互作用与承载力变化，属于竖向/桩周土体位移诱发被动加载路径，未涉及侧向受荷或承力盘，与本综述核心问题（侧向加载路径下承力盘对土反力与弯矩分布的影响及验证边界）无直接关联，仅可作为桩土传力数值方法（完全流固耦合、HSsmall本构、界面折减）的间接参考。",
+        "loading_path": "其他：地下水位上升引起的桩周土体向上位移（被动加载），非侧向受荷；桩顶施加竖向工作荷载 [P.11, 图8]",
+        "pile_type_and_geometry": "等截面钻孔灌注桩（直桩），无承力盘；5种桩：T22D0.6（L=22.0 m, d=0.6 m）、T27D0.6（L=27.0 m, d=0.6 m）、T39D1.0（L=39.0 m, d=1.0 m）、T55D1.0（L=55.0 m, d=1.0 m）、T55D1.5（L=55.0 m, d=1.5 m）；盘径、盘高、盘位、盘数、盘间距、盘面形状均不适用 [P.5, 表1]",
+        "control_group": "无同工况等截面直桩对照（所有模型均为等截面直桩，无支盘桩对照）；以T55D1.0作为参考桩，用现场静载试验曲线校准 [P.5, P.10, 图7]",
+        "output_metrics": "主要输出：桩顶沉降/桩身位移、桩周土体位移、桩身竖向应力分布、塑性点分布、荷载-沉降曲线、桩承载力折减百分比；未输出侧向土压力、单位桩长土反力或盘段接触力合力 [P.12-16, 图9-14]",
+        "has_numerical_model": true,
+        "method_and_software": "二维有限元完全流固耦合分析（fully coupled flow-deformation），PLAXIS 2D CONNECT Edition V20 [P.2, P.5]",
+        "key_findings": [
+          "地下水位上升引起地表和桩基向上位移，桩相对于地表的沉降随地下水位上升而增大；较长较大桩的沉降大于较短较小桩 [P.12-13, 图9]",
+          "地下水位上升导致桩身轴向压应力减小，应力变化位置：小桩沿桩身分布，大桩靠近桩端；桩身摩阻力因桩土差异位移降低，中性点位于0.9-0.98L处 [P.13-14, 图10-11]",
+          "地下水位上升导致桩承载力降低，桩顶荷载折减最大出现在T22D0.6（-2.0%）和T27D0.6（-3.0%）；较大较长桩的承载力折减较小 [P.16, 图13-14]"
+        ],
+        "manual_check_items": [
+          "建议核对图10中中性点位置（0.9-0.98L）的确定方法及桩土位移沿深度分布细节 [P.14, 图10]",
+          "建议核对图13-14中承载力折减百分比的具体读取方式及与荷载-沉降曲线的关系 [P.16, 图13-14]",
+          "建议核对表3中HSsmall模型参数（如G0ref、γ0.7）的取值依据及与文献[31]的一致性 [P.8, 表3]"
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "year": "2024",
+      "authors": "Jiahuan Ye, Kangyu Wang, Ziliang Qiu, Xinquan Wang",
+      "title": "Assessing the Settlement and Deformation of Pile-Supported Embankments Undergoing Groundwater-Level Fluctuations: An Experimental and Simulation Study",
+      "journal": "Buildings",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "2024 - Assessing the Settlement and Deformation of Pile-Supported Embankments Undergoing Groundwater-Level.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 21,
+        "char_count": 53735,
+        "table_count": 8,
+        "suspected_scanned": false,
+        "text_md": "根目录/2024 - Assessing the Settlement and Deformation of Pile-Supported Embankments Undergoing Groundwater-Level.md",
+        "tables_md": "根目录/2024 - Assessing the Settlement and Deformation of Pile-Supported Embankments Undergoing Groundwater-Level_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/2024 - Assessing the Settlement and Deformation of Pile-Supported Embankments Undergoing Groundwater-Level_card.md",
+        "study_type": "试验+数值",
+        "suggested_sections": [
+          "0"
+        ],
+        "relevance_note": "该文研究地下水位波动下桩承式路堤的沉降与变形，涉及土拱效应与土工格栅拉力，但未涉及侧向加载路径、承力盘或桩身弯矩/土反力分布，与本综述核心问题（侧向受荷下承力盘对土反力与弯矩分布的影响及验证边界）基本不相关。",
+        "loading_path": "竖向为主（路堤填筑+地下水位变化引起的竖向沉降与土拱效应），未涉及侧向加载 [P.1, P.5-P.6]",
+        "pile_type_and_geometry": "管桩（pipe pile），桩径1.0 m，壁厚0.12 m，桩长16 m，桩间距3 m；未提及承力盘/分支 [P.5-P.6]",
+        "control_group": "未设置同工况等截面直桩对照；仅以现场实测数据验证数值模型 [P.8-P.9]",
+        "output_metrics": "主要输出指标：桩顶沉降、桩间土沉降、桩顶应力、桩间土应力、土工格栅最大拉力、等沉降面高度；未涉及侧向受荷下的土压力/土反力/弯矩指标 [P.8-P.14, 图9-图19]",
+        "has_numerical_model": true,
+        "method_and_software": "三维有限元整体模型，采用PLAXIS 3D CONNECT Edition V22 Update 1（Bentley Systems, USA）[P.7]",
+        "key_findings": [
+          "干湿循环显著降低粉质黏土强度：5次循环后路径A和B的黏聚力分别降低7.75 kPa和7.65 kPa（累计衰减率28.18%和31.88%），内摩擦角分别降低2.36°和2.18°（累计衰减率11.16%和11.21%），首次循环影响最大 [P.4-P.5, 图3-图4]",
+          "地下水位越高，桩间土沉降越大，但对端承桩沉降影响较小；水位下降使土拱效应增强，等沉降面降低，土工格栅最大拉力先减小后增大 [P.9-P.11, 图11-图14]",
+          "周期性水位变化下，第一年沉降占总沉降的73.95%，土工格栅最大拉力随循环次数逐渐增大；正交试验表明对路堤沉降影响排序为桩间距>桩长>路堤高度>地下水位高度，对土工格栅拉力影响排序为桩间距>桩长>地下水位高度>路堤高度 [P.13-P.19, 图18-图19, 表5-表8]"
+        ],
+        "manual_check_items": [
+          "建议核对图9和图10中数值模拟与现场实测的沉降和应力对比数据及误差百分比（P.8-P.9）",
+          "建议核对表2中软土模型参数（λ、κ）及界面折减系数R_inter的取值依据（P.7）",
+          "建议核对正交试验表5-表8中极差分析和方差分析的计算过程与结论（P.17-P.19）"
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "year": "2020",
+      "authors": null,
+      "title": "Experimental Study on Influence of Disc Position on Soil Failure State of Expanded Pile under Horizontal Force in Oceanographic Engineering",
+      "journal": "Journal of Coastal Research",
+      "category": "根目录",
+      "doi": "10.2112/jcr-si108-056.1",
+      "has_pdf": false,
+      "source_pdf": "",
+      "stage": "missing_pdf",
+      "stage_label": "缺 PDF(已掠过)",
+      "extract": {
+        "status": "missing_pdf",
+        "pages": null,
+        "char_count": null,
+        "table_count": null,
+        "suspected_scanned": false,
+        "text_md": "",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "pending",
+        "card_md": "",
+        "study_type": "",
+        "suggested_sections": [],
+        "relevance_note": "",
+        "loading_path": "",
+        "pile_type_and_geometry": "",
+        "control_group": "",
+        "output_metrics": "",
+        "has_numerical_model": false,
+        "method_and_software": "",
+        "key_findings": [],
+        "manual_check_items": []
+      }
+    },
+    {
+      "id": "P20",
+      "year": "2025",
+      "authors": "Wenbo Zhu, Guoliang Dai, Huiyuan Deng, Bo Liu, Liji Huang, Yingying Zhao",
+      "title": "Horizontal bearing capacity of post-expanded arm grouting pile foundations",
+      "journal": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "2025 - Horizontal bearing capacity of post-expanded arm grouting pile foundations.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 16,
+        "char_count": 36166,
+        "table_count": 1,
+        "suspected_scanned": false,
+        "text_md": "根目录/2025 - Horizontal bearing capacity of post-expanded arm grouting pile foundations.md",
+        "tables_md": "根目录/2025 - Horizontal bearing capacity of post-expanded arm grouting pile foundations_tables.md"
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/2025 - Horizontal bearing capacity of post-expanded arm grouting pile foundations_card.md",
+        "study_type": "模型试验",
+        "suggested_sections": [
+          "2",
+          "3",
+          "4"
+        ],
+        "relevance_note": "通过模型试验研究挤扩支盘（后扩支盘注浆）桩在桩顶水平荷载下的承载特性，给出弯矩沿深度分布、土反力沿深度分布及改进p-y曲线计算方法，直接关联承力盘对土反力与弯矩分布的影响及验证边界。",
+        "loading_path": "桩顶水平荷载(主动) [P.6]",
+        "pile_type_and_geometry": "模型桩包括普通桩(P1)、后注浆桩(YJ1)、后扩支盘注浆桩(ZJ1-ZJ3)和预制后扩支盘桩(BJ1-BJ3)；模型桩总长1200 mm，有效桩长800 mm，外径d=30 mm，壁厚1.2 mm；上部桩臂位于泥面下250 mm；桩臂高度t=15 mm，桩臂外径60 mm（即盘径D=60 mm）；注浆体积V=300、600、900 mL；预制桩板高度h0及直径D0未明确给出具体数值 [P.3, 表1]",
+        "control_group": "有同工况等截面直桩对照（普通桩P1），土层、主桩径、桩长、边界及荷载条件一致 [P.3, 表1; P.6]",
+        "output_metrics": "主要输出指标包括桩顶水平位移（荷载-位移曲线）、桩身弯矩沿深度分布、桩身位移沿深度分布、土反力沿深度分布（单位N/m，即单位桩长土反力）及p-y曲线（土反力-位移曲线）；土反力以单位桩长土反力（N/m）表示 [P.8-P.10, 图11-图15]",
+        "has_numerical_model": false,
+        "method_and_software": "未建立数值模型；提出基于微桩单元测试方法获取p-y曲线，并采用改进p-y曲线法（考虑桩板直径因素的p-y曲线模型）计算水平承载力 [P.10-P.14]",
+        "key_findings": [
+          "后扩支盘注浆桩的水平极限承载力约为普通桩的3倍（注浆量300 mL时：420 N vs 142 N）；注浆量越大，水平承载力越高，注浆量300、600、900 mL时分别为普通桩的3倍、4.1倍、5.6倍 [P.8, 图11]",
+          "后扩支盘注浆桩的最大弯矩位于桩板处，最大弯矩为232 N·m（ZJ1），而普通桩最大弯矩为58 N·m（位于泥面下0.25 m），后注浆桩最大弯矩为101 N·m（位于泥面下0.15 m）；桩板作为支点改变了弯矩沿桩身的分布 [P.9, 图12]",
+          "极限荷载下普通桩、后注浆桩、后扩支盘注浆桩和预制后扩支盘桩的土反力（单位桩长土反力）分别为265 N/m、584 N/m、1256 N/m和1325 N/m，桩板显著提高土反力；新桩的土反力零点位置高于普通桩 [P.10, 图14]",
+          "后扩支盘注浆桩的水平位移小于普通桩，位移零点高于普通桩，桩板能调动更多桩周土体抵抗水平力 [P.9, 图13]",
+          "提出了考虑桩板直径因素的改进p-y曲线模型（式(1)和式(2)），其中p'u = pu (D0/d)^n，n=0.92（砂土）；基于该方法的荷载-位移曲线与试验结果吻合，水平极限承载力误差在10%以内 [P.13-P.14, 图21-图23]"
+        ],
+        "manual_check_items": [
+          "建议核对图12中弯矩-深度曲线的具体数值及最大弯矩位置（P.9）",
+          "建议核对图14中土反力-深度曲线的单位及零点位置（P.10）",
+          "建议核对式(1)和式(2)中参数定义及n=0.92的取值依据（P.13-P.14）",
+          "建议核对图23中荷载-位移曲线对比及误差10%的具体工况（P.14）",
+          "建议核对表1中模型桩参数（如桩臂长度l、高度t、注浆体积V）及预制桩板尺寸的完整信息（P.3）"
+        ]
+      }
+    },
+    {
+      "id": "P21",
+      "year": "2009",
+      "authors": "Ti Kok Sien, Huat Bujang B. K., Noorzaei Jamaloddin 等",
+      "title": "Modeling of Passive Piles – An Overview",
+      "journal": "Electronic Journal of Geotechnical Engineering",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "Ti 等 - 2009 - Modeling of Passive Piles – An Overview.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 22,
+        "char_count": 46495,
+        "table_count": 0,
+        "suspected_scanned": false,
+        "text_md": "根目录/Ti 等 - 2009 - Modeling of Passive Piles – An Overview.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/Ti 等 - 2009 - Modeling of Passive Piles – An Overview_card.md",
+        "study_type": "综述",
+        "suggested_sections": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "relevance_note": "该文为被动桩建模综述，系统梳理了土体侧移、路堤、边坡、基坑等工况下桩基响应分析方法，但未涉及挤扩支盘桩，对承力盘影响与验证边界无直接证据，仅可作为被动桩研究背景与分类框架参考。",
+        "loading_path": "综述涵盖土体侧移(被动)为主，包括桩周土体水平移动、路堤堆载、边坡滑动、深基坑开挖诱发侧移等被动加载路径；主动桩仅作为对比概念提及 [P.1-2]",
+        "pile_type_and_geometry": "综述涉及等截面直桩、群桩、微型桩、钻孔灌注桩、钢管桩等；未涉及挤扩支盘桩/分支桩；具体几何参数因文献而异，如直径1.5m灌注桩 [P.5]、300mm钢管桩 [P.5]、小直径桩 [P.7]；无盘径、盘高、盘位、盘数、盘间距等参数",
+        "control_group": "综述本身无统一控制组；各引用文献中部分含等截面直桩或不同桩头条件对比，但未针对挤扩支盘桩设置对照",
+        "output_metrics": "综述涉及桩顶位移、桩身弯矩剖面、剪力、土压力/土反力等指标；不同文献口径不同，如Pan等(2000,2002)讨论桩身极限土压力分布 [P.4]，Bransby(1996)定义被动侧向荷载下的荷载传递关系 [P.2]，未统一区分单点土压力、单位桩长土反力或盘段接触力合力",
+        "has_numerical_model": false,
+        "method_and_software": "不适用（综述文章，未建立独立数值模型；文中综述了多种数值方法，如三维有限元、边界元、有限差分、两阶段法等，涉及软件ABAQUS [P.4]、FLAC 3D [P.7]、PLAXIS 3D FOUNDATION [P.16]等）",
+        "key_findings": [
+          "被动桩分析中，准确预测桩响应需以合理的自由场土体侧移剖面为输入，而该量在多数实际工况中难以准确确定，是主要不确定性来源 [P.16-17]。",
+          "现有被动桩研究主要集中在土体侧移、路堤、边坡和基坑工程，开放开挖工况下桩基响应研究及设计图表仍十分有限 [P.16-17]。",
+          "三维有限元建模被认为是研究开放开挖条件下被动桩响应的有效替代方法，可弥补现有二维或简化方法的不足 [P.17]。"
+        ],
+        "manual_check_items": [
+          "建议精读时核对表1（P.12）中理想化假设案例结果汇总的具体数值与对比方法，确认各方法对最大弯矩、桩顶位移等指标的预测差异。",
+          "建议精读时核对图14（P.17）被动桩文献综述汇总的分类框架与覆盖范围，确认是否遗漏挤扩支盘桩相关研究。",
+          "建议精读时核对文中关于Pan等(2000,2002)桩身极限土压力分布的口径描述（P.4），明确其属于单点土压力还是单位桩长土反力。"
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "year": "2022",
+      "authors": "王胜，张成富，孟凡臣，朱宁，史仕荧",
+      "title": "挤扩支盘桩试验研究进展",
+      "journal": "机械工程师",
+      "category": "根目录",
+      "doi": "",
+      "has_pdf": true,
+      "source_pdf": "挤扩支盘桩试验研究进展 - 中国知网.pdf",
+      "stage": "card_done",
+      "stage_label": "已出卡片",
+      "extract": {
+        "status": "ok",
+        "pages": 3,
+        "char_count": 7350,
+        "table_count": 0,
+        "suspected_scanned": false,
+        "text_md": "根目录/挤扩支盘桩试验研究进展 - 中国知网.md",
+        "tables_md": ""
+      },
+      "card": {
+        "status": "ok",
+        "card_md": "根目录/挤扩支盘桩试验研究进展 - 中国知网_card.md",
+        "study_type": "综述",
+        "suggested_sections": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "relevance_note": "该文为挤扩支盘桩试验研究综述，涉及水平载荷试验系统设计及数值模拟方法，但未提供侧向加载下盘段土反力或弯矩分布的定量数据，仅可作为方法学背景参考。",
+        "loading_path": "综述涵盖下压+水平联合工况、上拔+水平联合工况、水平载荷、下压载荷等多种载荷类型 [P.1]；水平载荷试验采用千斤顶施加水平载荷并设反力基础 [P.2, 图3]。",
+        "pile_type_and_geometry": "挤扩支盘桩（DX桩），由等截面钻孔灌注桩在桩身不同深度挤密出若干承力盘或分支形成 [P.1, 图1]；未提及具体主桩径d、桩长L、盘径D、盘高、盘位、盘数、盘间距、盘面形状等几何参数。",
+        "control_group": "未提及是否设置同工况等截面直桩对照。",
+        "output_metrics": "实物试验中利用土压力盒测量土体与基础之间压力的变化 [P.1]；测力传感器布置于承力盘上下界面可得到承力盘承载性能，安装于主筋上可得到桩身轴力信息 [P.1]；未明确区分单点土压力、单位桩长土反力或盘段接触力合力等口径。",
+        "has_numerical_model": true,
+        "method_and_software": "综述提及：自行编程载荷传递函数法 [P.2]；FLAC有限差分软件 [P.2]；MIDAS/GTS有限元软件 [P.2]；MARC有限元软件 [P.2]；ANSYS有限元软件 [P.2]；ABAQUS软件 [P.2]。",
+        "key_findings": [
+          "挤扩支盘桩实物试验中，测力传感器布置于承力盘上下界面可得到承力盘的承载性能，安装于主筋上可得到桩身轴力信息并研究Q-S曲线、载荷传递机理等 [P.1]。",
+          "水平载荷试验需设置反力基础提供水平反力，采用千斤顶加载，以研究输电线路等工程挤扩支盘桩在承受水平载荷时的性能 [P.2, 图3]。",
+          "数值模拟中土体常用Mohr-Coulomb本构模型，桩土接触面设为摩擦因数不变的接触单元，桩顶中心施加下压载荷并用时间步数模拟逐级加载 [P.2]。",
+          "数值模拟可获取实物试验难以得到的桩身任一点位移、轴力等信息，但其可靠性仍需试验检验 [P.3]。"
+        ],
+        "manual_check_items": [
+          "建议人工精读时核对图3水平加载系统设计图的具体构造与加载方向 [P.2]。",
+          "建议人工精读时核对数值模拟中桩土接触面摩擦因数的具体取值及土体参数 [P.2]。",
+          "建议人工精读时核对文中提及的土压力盒测量土体与基础之间压力变化的具体口径与单位 [P.1]。"
+        ]
+      }
+    }
+  ],
+  "codex_prompts": [
+    "01_pdf_to_md_and_tables.md",
+    "02_build_dashboard_html.md",
+    "03_framework_review_against_reviews.md",
+    "04_build_formal_tables_and_charts.md"
+  ],
+  "matrix_files": [
+    "01_正式表1与表2.md",
+    "综述写作框架_v2修订版.md"
+  ],
+  "draft_files": []
+}

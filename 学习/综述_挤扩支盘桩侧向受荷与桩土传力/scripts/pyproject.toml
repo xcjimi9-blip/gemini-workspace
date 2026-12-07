@@ -1,0 +1,10 @@
+[project]
+name = "review-workflow-scripts"
+version = "0.1.0"
+description = "挤扩支盘桩侧向受荷综述工作流脚本（DeepSeek API 与本地文献处理）"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pymupdf>=1.28.2,<2",
+]

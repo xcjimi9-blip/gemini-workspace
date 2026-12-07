@@ -1,0 +1,43 @@
+{
+  "basic_info": {
+    "authors": "Harutus Phoban, Uma Seeboonruang, Prateep Lueprasert",
+    "year": "2021",
+    "title": "Numerical Modeling of Single Pile Behaviors Due to Groundwater Level Rising",
+    "journal": "Applied Sciences",
+    "study_type": "数值模拟",
+    "suggested_sections": [
+      "0"
+    ],
+    "relevance_note": "该文研究地下水位上升引起的单桩桩土相互作用与承载力变化，属于竖向/桩周土体位移诱发被动加载路径，未涉及侧向受荷或承力盘，与本综述核心问题（侧向加载路径下承力盘对土反力与弯矩分布的影响及验证边界）无直接关联，仅可作为桩土传力数值方法（完全流固耦合、HSsmall本构、界面折减）的间接参考。"
+  },
+  "table1_conditions": {
+    "loading_path": "其他：地下水位上升引起的桩周土体向上位移（被动加载），非侧向受荷；桩顶施加竖向工作荷载 [P.11, 图8]",
+    "loading_sequence_and_direction": "先模拟1957-1997年地下水位下降（-0.75 m/year）至最低，1997年安装桩并施加竖向工作荷载，随后1997-2037年地下水位上升（+0.725 m/year）诱发桩周土向上位移 [P.11, 图8]",
+    "pile_type_and_geometry": "等截面钻孔灌注桩（直桩），无承力盘；5种桩：T22D0.6（L=22.0 m, d=0.6 m）、T27D0.6（L=27.0 m, d=0.6 m）、T39D1.0（L=39.0 m, d=1.0 m）、T55D1.0（L=55.0 m, d=1.0 m）、T55D1.5（L=55.0 m, d=1.5 m）；盘径、盘高、盘位、盘数、盘间距、盘面形状均不适用 [P.5, 表1]",
+    "soil_conditions": "曼谷典型土层：回填土/风化壳（0-2 m）、极软黏土（2-14 m）、中硬黏土（14-20 m）、硬至很硬黏土（20-30 m）、第一砂层（20-30 m）、很硬至坚硬黏土（30-40 m）、第二砂层（50-65 m）；关键参数见Table 3（γsat、E50ref、c'、φ'、G0ref、K0nc、Rinter等）[P.3-4, P.8, 表3]",
+    "pile_head_boundary_and_axial_load": "桩顶施加竖向均布工作荷载（安全系数2.5），各桩工作荷载：T22D0.6=136 Ton、T27D0.6=250 Ton、T39D1.0=945 Ton、T55D1.0=1440 Ton、T55D1.5=2400 Ton；桩头水平向约束未明确提及，无外加弯矩 [P.10, 表4]",
+    "control_group": "无同工况等截面直桩对照（所有模型均为等截面直桩，无支盘桩对照）；以T55D1.0作为参考桩，用现场静载试验曲线校准 [P.5, P.10, 图7]",
+    "output_metrics_and_reaction_definition": "主要输出：桩顶沉降/桩身位移、桩周土体位移、桩身竖向应力分布、塑性点分布、荷载-沉降曲线、桩承载力折减百分比；未输出侧向土压力、单位桩长土反力或盘段接触力合力 [P.12-16, 图9-14]",
+    "key_figures_and_tables": "图8（桩土位移随地下水位变化，P.12）、图9（归一化位移-时间，P.13）、图10（桩土竖向位移沿深度分布，P.14）、图11（桩身应力分布，P.14）、图12（塑性点分布，P.15）、图13（承载力折减，P.16）、图14（荷载折减比例，P.16）；表1（模型桩尺寸，P.5）、表3（模型参数，P.8）、表4（施加荷载，P.10）"
+  },
+  "table2_numerical_validation": {
+    "has_numerical_model": true,
+    "method_and_software": "二维有限元完全流固耦合分析（fully coupled flow-deformation），PLAXIS 2D CONNECT Edition V20 [P.2, P.5]",
+    "soil_constitutive": "黏土采用HSsmall（小应变硬化土）模型，砂层采用Mohr-Coulomb模型，桩为线弹性；核心参数见Table 3（如软黏土E50ref=800 kN/m2、φ'=23°、G0ref=10000 kN/m2、Rinter=0.75等）[P.6-8, 表3]",
+    "interface_settings": "桩土界面折减系数Rinter=0.75（桩体Rinter=1.00）[P.8, 表3]",
+    "free_field_movement_source": "整体模型通过地下水位边界条件变化（水头函数）诱发土体位移，非两阶段法输入自由场 [P.8, P.11]",
+    "calibration_data": "采用Morrison and Taylor离心机试验（Speswhite kaolin clay中桩基，1:100模型）的荷载-沉降曲线和桩土位移进行验证；另用曼谷现场T55D1.0静载试验曲线校准荷载-沉降关系 [P.9-10, 图6, 图7]",
+    "independent_validation": "是，用离心机试验（RW6）独立验证了荷载-沉降曲线和竖向有效应力与桩土位移关系 [P.9-10, 图6]",
+    "scope_and_limitations": "二维平面应变模型，未考虑桩身三维效应；仅针对竖向承载和地下水位变化，未涉及侧向荷载；土体参数取自文献校准值；未来需扩展至不同地下水位上升速率及现场/物理模型试验验证 [P.17]"
+  },
+  "key_findings": [
+    "地下水位上升引起地表和桩基向上位移，桩相对于地表的沉降随地下水位上升而增大；较长较大桩的沉降大于较短较小桩 [P.12-13, 图9]",
+    "地下水位上升导致桩身轴向压应力减小，应力变化位置：小桩沿桩身分布，大桩靠近桩端；桩身摩阻力因桩土差异位移降低，中性点位于0.9-0.98L处 [P.13-14, 图10-11]",
+    "地下水位上升导致桩承载力降低，桩顶荷载折减最大出现在T22D0.6（-2.0%）和T27D0.6（-3.0%）；较大较长桩的承载力折减较小 [P.16, 图13-14]"
+  ],
+  "manual_check_items": [
+    "建议核对图10中中性点位置（0.9-0.98L）的确定方法及桩土位移沿深度分布细节 [P.14, 图10]",
+    "建议核对图13-14中承载力折减百分比的具体读取方式及与荷载-沉降曲线的关系 [P.16, 图13-14]",
+    "建议核对表3中HSsmall模型参数（如G0ref、γ0.7）的取值依据及与文献[31]的一致性 [P.8, 表3]"
+  ]
+}

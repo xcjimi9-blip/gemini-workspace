@@ -1,0 +1,47 @@
+{
+  "basic_info": {
+    "authors": "Wei Dong Guo, H.Y. Qin",
+    "year": "2010",
+    "title": "Thrust and bending moment of rigid piles subjected to moving soil",
+    "journal": "Canadian Geotechnical Journal",
+    "study_type": "模型试验+理论分析（含现场试验与离心试验数据验证）",
+    "suggested_sections": [
+      "3",
+      "4"
+    ],
+    "relevance_note": "该文献通过砂土中刚性模型桩（等截面直桩）在侧向土体位移下的试验，建立了最大弯矩与最大侧向推力（桩身剪力）的线性相关关系，并给出了简化解析表达式，为侧向受荷桩的桩土传力分析提供了验证基准，但未涉及挤扩支盘桩的承力盘效应。"
+  },
+  "table1_conditions": {
+    "loading_path": "土体侧移(被动) [P.2]",
+    "loading_sequence_and_direction": "先施加桩顶竖向荷载（自由头），然后通过三角形加载块驱动上部可动叠环框架产生水平向桩的土体位移 [P.4-5]",
+    "pile_type_and_geometry": "等截面直桩（铝管桩），桩长L=1200 mm，埋深700 mm；两种外径d=32 mm（壁厚1.5 mm，EpIp=1.17 kNm²）和d=50 mm（壁厚2 mm，EpIp=6.09 kNm²）；无承力盘 [P.4]",
+    "soil_conditions": "中密干石英砂，有效粒径D10=0.12 mm，Cu=2.92，Cc=1.15，相对密度89%，重度16.27 kN/m³，内摩擦角38°（直剪试验），剪切模量Gs=15~21 kPa [P.4, 图3, 图4]",
+    "pile_head_boundary_and_axial_load": "自由头，桩顶无转动约束；竖向荷载通过重物施加于桩顶以上500 mm处，荷载水平为0或294 N（约为最终压桩阻力的7%~9%）[P.4-5]",
+    "control_group": "无等截面直桩与挤扩支盘桩的对照；但包含不同桩径（32 mm与50 mm）、不同竖向荷载（0与294 N）及不同滑动深度（125~350 mm）的组内对比 [P.6, 表1]",
+    "output_metrics_and_reaction_definition": "主要输出指标：桩顶水平位移yt、弯矩剖面M、剪力剖面T（即桩身剪力，单位N）、土反力剖面（由弯矩二次微分得到，单位未明确）、最大弯矩Mmax、最大剪力Tmax、Mmax深度dmax；未直接给出单点土压力或单位桩长土反力的数值 [P.5, 图10-17, 表1]",
+    "key_figures_and_tables": "图1（装置示意图）[P.3]；图2（模型桩与试验示意图）[P.4]；图5（桩位影响）[P.5]；图7（框架总推力）[P.7]；图10-11（TS32-0与TS32-294响应剖面）[P.9-10]；图12（最大响应剖面，Lm=200 mm）[P.10]；图13（Mmax与Tmax演化，Lm=200 mm）[P.11]；图14-15（TD32-0与TD32-294响应剖面）[P.11-12]；图16（最大响应剖面，Lm=350 mm）[P.12]；图17（Mmax与Tmax演化，Lm=350 mm）[P.13]；图18（Mmax与RL关系）[P.13]；图19（Tmax与Mmax关系）[P.14]；表1（14个典型试验汇总）[P.6]；表2（wf与Lm关系）[P.9]"
+  },
+  "table2_numerical_validation": {
+    "has_numerical_model": false,
+    "method_and_software": "不适用（论文为模型试验+简化解析理论分析，未建立数值模型）",
+    "soil_constitutive": "不适用",
+    "interface_settings": "不适用",
+    "free_field_movement_source": "不适用（自由场侧移由三角形加载块驱动上部可动叠环框架产生，非数值模型输入）",
+    "calibration_data": "不适用（无数值模型校准；简化解析式与模型试验实测Mmax、Tmax、yt对比验证）",
+    "independent_validation": "不适用（无独立数值验证；但简化解析式与8根现场试验桩及1根离心试验桩的实测Mmax进行对比验证 [P.14-16, 表5, 图20]）",
+    "scope_and_limitations": "不适用（无数值模型）；简化解析式的适用条件为刚性桩、自由头、砂土，且Tmax需由极限塑性状态截断 [P.13]"
+  },
+  "key_findings": [
+    "最大弯矩Mmax与最大侧向推力Tmax（桩身剪力）呈线性相关，无论土体位移大小，模型试验中Mmax/(TmaxL)约为0.357 [P.10, 图19]；现场试验中该比值在0.10~0.62范围内，滑动层中约为0.25 [P.15-16, 表5, 图21]。",
+    "施加竖向荷载（294 N，约为压桩阻力的7%~9%）使32 mm桩的Mmax增大约60%，50 mm桩增大约30%，且Mmax深度增大约50% [P.7, P.17]。",
+    "在相似模型桩尺寸下，不同加载方式（平移式与旋转式）可导致3~5倍的Mmax差异 [P.14, P.17]。",
+    "Mmax随框架位移wf的演化分为三个阶段：小位移段（RL<0.17）响应微小；三角形位移剖面段线性增长；梯形剖面段趋于恒定或缓慢增长 [P.7-8, 图18]。",
+    "提出了简化表达式：Tmax=(wf-wi)kL/4，Mmax=(wf-wi)kL²/(10~27)，其中wi为初始框架位移（约30~37 mm），k为地基反力模量 [P.12, 式5-6]。"
+  ],
+  "manual_check_items": [
+    "建议核对图19中Mmax与Tmax线性关系的拟合系数0.357的具体推导过程及适用范围 [P.10, 图19]。",
+    "建议核对表5中现场试验桩的Tmax估算方法（弹性与弹塑性理论）及Mmax/(TmaxL)比值的分布范围 [P.15-16, 表5]。",
+    "建议核对式(6)中系数10~27的取值依据及不同工况下的选用原则 [P.12]。",
+    "建议核对图18中不同滑动深度下Mmax与RL关系的实测数据点及理论预测曲线的对比细节 [P.13, 图18]。"
+  ]
+}
